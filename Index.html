@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEU Innovation — Ta'lim Markazi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Fraunces:ital,wght@0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
+
+<style>
+/* ══════════════════════════════════════════
+   DESIGN SYSTEM — BEU INNOVATION V2
+   Editorial × Geometric × Central Asian
+══════════════════════════════════════════ */
+
+:root {
+  --blue:        #2563EB;
+  --blue-mid:    #1D4ED8;
+  --blue-deep:   #1E3A8A;
+  --blue-tint:   #EFF6FF;
+  --blue-pale:   #DBEAFE;
+  --green:       #22C55E;
+  --green-deep:  #15803D;
+  --green-tint:  #F0FDF4;
+  --ink:         #0F172A;
+  --ink-80:      rgba(15,23,42,.80);
+  --ink-40:      rgba(15,23,42,.40);
+  --ink-10:      rgba(15,23,42,.06);
+  --paper:       #FFFFFF;
+  --paper-warm:  #F8FAFF;
+  --rule:        #E2E8F0;
+  --gold:        #F59E0B;
+
+  --f-display: 'Fraunces', Georgia, serif;
+  --f-body:    'Manrope', system-ui, sans-serif;
+
+  --r-sm:  8px;
+  --r-md:  14px;
+  --r-lg:  22px;
+  --r-xl:  32px;
+  --r-full: 9999px;
+
+  --ease: cubic-bezier(.4,0,.2,1);
+  --spring: cubic-bezier(.34,1.56,.64,1);
+
+  --shadow-xs: 0 1px 3px rgba(15,23,42,.08);
+  --shadow-sm: 0 2px 8px rgba(15,23,42,.10);
+  --shadow-md: 0 8px 24px rgba(15,23,42,.12);
+  --shadow-lg: 0 20px 60px rgba(15,23,42,.16);
+  --shadow-blue: 0 8px 32px rgba(37,99,235,.28);
+  --shadow-green: 0 8px 24px rgba(34,197,94,.28);
+
+  --header-h: 70px;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: var(--f-body); color: var(--ink); background: var(--paper); line-height: 1.65; overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+ul, ol { list-style: none; }
+input, select, textarea { font-family: inherit; }
+
+/* ── Layout ── */
+.wrap   { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.wrap-sm{ max-width: 760px;  margin: 0 auto; padding: 0 24px; }
+.sec    { padding: 100px 0; }
+.sec-sm { padding: 72px 0; }
+
+/* ── Typography scale ── */
+.disp-xl {
+  font-family: var(--f-display);
+  font-size: clamp(42px, 6vw, 80px);
+  font-weight: 900; line-height: 1.0; letter-spacing: -.03em;
+}
+.disp-lg {
+  font-family: var(--f-display);
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 900; line-height: 1.1; letter-spacing: -.025em;
+}
+.disp-md {
+  font-family: var(--f-display);
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 700; line-height: 1.2; letter-spacing: -.02em;
+}
+.label {
+  font-size: 11px; font-weight: 800; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--blue);
+}
+.body-lg { font-size: 18px; line-height: 1.7; color: var(--ink-80); }
+.body-md { font-size: 16px; line-height: 1.65; color: var(--ink-80); }
+.body-sm { font-size: 14px; line-height: 1.6; color: var(--ink-40); }
+
+/* ── Decorative pill label ── */
+.pill-label {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 14px; border-radius: var(--r-full);
+  background: var(--blue-tint); border: 1px solid var(--blue-pale);
+  font-size: 11px; font-weight: 800; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--blue);
+  margin-bottom: 20px;
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; border-radius: var(--r-full);
+  font-size: 14px; font-weight: 800; letter-spacing: .02em;
+  transition: transform .2s var(--spring), box-shadow .2s var(--ease), background .15s var(--ease);
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary {
+  background: var(--blue); color: #fff;
+  box-shadow: var(--shadow-blue);
+}
+.btn-primary:hover { background: var(--blue-mid); box-shadow: 0 12px 40px rgba(37,99,235,.38); }
+
+.btn-green {
+  background: var(--green); color: #fff;
+  box-shadow: var(--shadow-green);
+}
+.btn-green:hover { background: var(--green-deep); box-shadow: 0 12px 36px rgba(34,197,94,.38); }
+
+.btn-ghost {
+  background: transparent; color: var(--paper);
+  border: 2px solid rgba(255,255,255,.4);
+}
+.btn-ghost:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.8); }
+
+.btn-outline-blue {
+  background: transparent; color: var(--blue);
+  border: 2px solid var(--blue);
+}
+.btn-outline-blue:hover { background: var(--blue); color: #fff; }
+
+.btn-white {
+  background: #fff; color: var(--blue);
+  box-shadow: var(--shadow-md);
+}
+.btn-white:hover { box-shadow: var(--shadow-lg); }
+
+.btn-sm { padding: 10px 20px; font-size: 13px; }
+.btn-full { width: 100%; justify-content: center; }
+
+/* ══════════════════════
+   HEADER
+══════════════════════ */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+  height: var(--header-h);
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid transparent;
+  transition: border-color .3s var(--ease), box-shadow .3s var(--ease);
+}
+.header.stuck {
+  border-color: var(--rule);
+  box-shadow: 0 1px 20px rgba(15,23,42,.07);
+}
+.header-inner {
+  height: 100%; display: flex; align-items: center; gap: 16px;
+}
+.logo {
+  display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+}
+.logo-mark {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--blue) 0%, #3B82F6 100%);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.logo-mark::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,.2) 0%, transparent 60%);
+}
+.logo-mark span {
+  font-family: var(--f-display); font-weight: 900; font-size: 20px;
+  color: #fff; position: relative;
+}
+.logo-text {
+  font-family: var(--f-display); font-weight: 900; font-size: 18px;
+  color: var(--ink); letter-spacing: -.02em;
+}
+.logo-text em { color: var(--blue); font-style: normal; }
+
+.nav { display: flex; align-items: center; gap: 2px; margin-left: 24px; }
+.nav-link {
+  padding: 8px 14px; border-radius: var(--r-sm);
+  font-size: 14px; font-weight: 600; color: var(--ink-80);
+  transition: color .15s, background .15s;
+}
+.nav-link:hover { color: var(--blue); background: var(--blue-tint); }
+
+.header-phone {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 14px; font-weight: 700; color: var(--ink);
+  padding: 8px 14px;
+  transition: color .15s;
+}
+.header-phone:hover { color: var(--blue); }
+.header-phone .ph-icon { font-size: 15px; }
+
+.header-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+
+/* Lang switcher */
+.lang-sw {
+  display: flex; align-items: center;
+  background: var(--ink-10); border-radius: var(--r-sm);
+  padding: 3px; gap: 1px;
+}
+.lang-sw button {
+  padding: 5px 9px; border-radius: 6px;
+  font-size: 11px; font-weight: 800; letter-spacing: .06em;
+  color: var(--ink-40); transition: all .15s var(--ease);
+}
+.lang-sw button:hover { color: var(--ink); }
+.lang-sw button.on {
+  background: var(--paper); color: var(--blue);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Hamburger */
+.ham {
+  display: none; flex-direction: column; justify-content: center; gap: 5px;
+  width: 40px; height: 40px; border-radius: var(--r-sm);
+  transition: background .15s;
+}
+.ham:hover { background: var(--ink-10); }
+.ham span {
+  display: block; height: 2px; width: 22px; margin: 0 auto;
+  background: var(--ink); border-radius: 2px;
+  transition: transform .25s var(--ease), opacity .2s;
+}
+.ham.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.ham.open span:nth-child(2) { opacity: 0; }
+.ham.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile nav */
+.mob-nav {
+  display: none;
+  position: fixed; top: var(--header-h); left: 0; right: 0; bottom: 0;
+  background: var(--paper); z-index: 850;
+  flex-direction: column; padding: 24px;
+  overflow-y: auto;
+}
+.mob-nav.open { display: flex; }
+.mob-nav .nav-link {
+  padding: 16px 18px; font-size: 16px; border-radius: var(--r-md);
+  border: 1px solid var(--rule); margin-bottom: 8px;
+}
+.mob-nav .lang-sw { align-self: flex-start; margin-top: 16px; }
+.mob-nav .btn { margin-top: 8px; }
+
+/* ══════════════════════
+   HERO
+══════════════════════ */
+.hero {
+  min-height: 100vh;
+  padding-top: var(--header-h);
+  position: relative;
+  display: flex; align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(160deg,
+      rgba(15,23,42,.82) 0%,
+      rgba(15,23,42,.65) 40%,
+      rgba(37,99,235,.55) 100%),
+    url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1600&q=80')
+      center/cover no-repeat;
+}
+
+/* Geometric overlays */
+.hero-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 80% 60%, rgba(37,99,235,.25) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 50% at 15% 80%, rgba(34,197,94,.12) 0%, transparent 60%);
+}
+
+/* Large decorative number */
+.hero-deco {
+  position: absolute; right: -20px; bottom: -40px;
+  font-family: var(--f-display); font-size: clamp(180px, 22vw, 340px);
+  font-weight: 900; color: rgba(255,255,255,.04);
+  line-height: 1; letter-spacing: -.05em; pointer-events: none;
+  user-select: none;
+}
+
+.hero-inner {
+  position: relative; z-index: 2;
+  padding: 80px 0;
+  display: grid; grid-template-columns: 1fr 380px; gap: 48px; align-items: center;
+}
+
+.hero-loc {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.12); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,.22);
+  padding: 6px 16px; border-radius: var(--r-full);
+  color: rgba(255,255,255,.9); font-size: 13px; font-weight: 600;
+  margin-bottom: 28px;
+}
+.hero-loc::before { content: '📍'; font-size: 14px; }
+
+.hero h1 {
+  font-family: var(--f-display);
+  font-size: clamp(40px, 6.5vw, 78px);
+  font-weight: 900; line-height: 1.0; letter-spacing: -.03em;
+  color: #fff; margin-bottom: 24px;
+}
+.hero h1 .accent { color: #93C5FD; font-style: italic; }
+
+.hero-sub {
+  font-size: clamp(16px, 1.8vw, 19px);
+  color: rgba(255,255,255,.75); line-height: 1.7; margin-bottom: 16px;
+}
+
+.hero-free {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(34,197,94,.2); border: 1px solid rgba(34,197,94,.45);
+  color: #86EFAC; font-size: 13px; font-weight: 700;
+  padding: 7px 18px; border-radius: var(--r-full); margin-bottom: 36px;
+}
+
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 56px; }
+
+.hero-stats {
+  display: flex; gap: 40px; padding-top: 40px;
+  border-top: 1px solid rgba(255,255,255,.14);
+}
+.hero-stat-n {
+  font-family: var(--f-display);
+  font-size: 36px; font-weight: 900; color: #fff; line-height: 1;
+}
+.hero-stat-n span { color: #93C5FD; }
+.hero-stat-l { font-size: 13px; color: rgba(255,255,255,.55); margin-top: 4px; font-weight: 500; }
+
+/* Hero side card stack */
+.hero-cards { display: flex; flex-direction: column; gap: 14px; }
+.hcard {
+  background: rgba(255,255,255,.1); backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: var(--r-lg); padding: 20px 22px;
+  display: flex; align-items: flex-start; gap: 14px;
+  transition: transform .25s var(--spring), background .2s;
+}
+.hcard:hover { transform: translateX(-6px); background: rgba(255,255,255,.16); }
+.hcard-icon {
+  width: 44px; height: 44px; border-radius: var(--r-sm); flex-shrink: 0;
+  background: rgba(255,255,255,.15);
+  display: flex; align-items: center; justify-content: center; font-size: 22px;
+}
+.hcard-title { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+.hcard-sub { font-size: 12px; color: rgba(255,255,255,.6); }
+
+/* ══════════════════════
+   TRUST BAR
+══════════════════════ */
+.trust {
+  background: var(--ink);
+  padding: 0;
+}
+.trust-inner {
+  display: flex;
+}
+.trust-cell {
+  flex: 1; padding: 44px 32px; text-align: center;
+  position: relative;
+}
+.trust-cell:not(:last-child)::after {
+  content: ''; position: absolute; right: 0; top: 28%; height: 44%;
+  width: 1px; background: rgba(255,255,255,.1);
+}
+.trust-n {
+  font-family: var(--f-display); font-size: 44px; font-weight: 900;
+  line-height: 1; margin-bottom: 6px;
+  background: linear-gradient(135deg, #93C5FD, #22C55E);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.trust-l { font-size: 13px; font-weight: 500; color: rgba(255,255,255,.5); }
+
+/* ══════════════════════
+   ABOUT
+══════════════════════ */
+.about { background: var(--paper-warm); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+.about-visual {
+  position: relative; border-radius: var(--r-xl); overflow: hidden;
+  height: 500px;
+}
+.about-visual img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .6s var(--ease);
+}
+.about-visual:hover img { transform: scale(1.04); }
+.about-badge {
+  position: absolute; bottom: 28px; left: 28px;
+  background: var(--paper); border-radius: var(--r-md);
+  padding: 16px 22px; box-shadow: var(--shadow-lg);
+}
+.about-badge-n { font-family: var(--f-display); font-size: 28px; font-weight: 900; color: var(--blue); }
+.about-badge-l { font-size: 12px; font-weight: 600; color: var(--ink-40); margin-top: 2px; }
+
+/* accent strip */
+.about-visual::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+  background: linear-gradient(90deg, var(--blue), var(--green));
+  z-index: 2;
+}
+
+.about-pills { display: flex; flex-direction: column; gap: 16px; margin-top: 36px; }
+.about-pill {
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px 22px; border-radius: var(--r-md);
+  background: var(--paper); border: 1.5px solid var(--rule);
+  transition: border-color .2s, transform .2s var(--spring), box-shadow .2s;
+}
+.about-pill:hover {
+  border-color: var(--blue); transform: translateX(6px);
+  box-shadow: -4px 0 0 var(--blue), var(--shadow-sm);
+}
+.about-pill-icon {
+  width: 46px; height: 46px; border-radius: var(--r-sm); flex-shrink: 0;
+  background: var(--blue-tint); display: flex; align-items: center;
+  justify-content: center; font-size: 22px;
+}
+.about-pill-title { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+.about-pill-sub { font-size: 13px; color: var(--ink-40); }
+
+/* ══════════════════════
+   COURSES
+══════════════════════ */
+.courses { background: var(--paper); }
+.courses-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 56px; gap: 24px; flex-wrap: wrap;
+}
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 24px;
+}
+.ccard {
+  border-radius: var(--r-lg); overflow: hidden;
+  background: var(--paper); border: 1.5px solid var(--rule);
+  transition: transform .25s var(--spring), box-shadow .25s var(--ease), border-color .2s;
+}
+.ccard:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: transparent; }
+.ccard-img {
+  height: 195px; position: relative; overflow: hidden;
+}
+.ccard-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .5s var(--ease);
+}
+.ccard:hover .ccard-img img { transform: scale(1.08); }
+.ccard-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(15,23,42,.72) 0%, rgba(15,23,42,.1) 60%);
+}
+.ccard-tag {
+  position: absolute; top: 14px; right: 14px;
+  background: rgba(255,255,255,.95);
+  padding: 4px 12px; border-radius: var(--r-full);
+  font-size: 11px; font-weight: 800; color: var(--blue); letter-spacing: .04em;
+}
+.ccard-duration {
+  position: absolute; bottom: 14px; left: 14px;
+  color: rgba(255,255,255,.85); font-size: 12px; font-weight: 600;
+  display: flex; align-items: center; gap: 5px;
+}
+.ccard-body { padding: 22px 24px 24px; }
+.ccard-name {
+  font-family: var(--f-display); font-size: 20px; font-weight: 700;
+  margin-bottom: 6px; letter-spacing: -.01em;
+}
+.ccard-sched {
+  font-size: 12px; font-weight: 600; color: var(--blue);
+  display: flex; align-items: center; gap: 5px; margin-bottom: 12px;
+}
+.ccard-desc { font-size: 14px; color: var(--ink-80); line-height: 1.6; margin-bottom: 20px; }
+.ccard-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 16px; border-top: 1px solid var(--rule);
+}
+.ccard-cat {
+  font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--ink-40);
+}
+
+/* ══════════════════════
+   RESULTS
+══════════════════════ */
+.results {
+  background: var(--ink);
+  position: relative; overflow: hidden;
+}
+.results::before {
+  content: 'RESULTS';
+  position: absolute; right: -40px; bottom: -60px;
+  font-family: var(--f-display); font-size: 200px; font-weight: 900;
+  color: rgba(255,255,255,.025); line-height: 1; pointer-events: none;
+}
+.results-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px; margin-top: 56px;
+}
+.rcard {
+  padding: 32px 26px; border-radius: var(--r-lg);
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  transition: background .2s, border-color .2s, transform .25s var(--spring);
+}
+.rcard:hover { background: rgba(37,99,235,.15); border-color: rgba(37,99,235,.35); transform: translateY(-4px); }
+.rcard-icon { font-size: 36px; margin-bottom: 18px; }
+.rcard-title { font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+.rcard-desc { font-size: 14px; color: rgba(255,255,255,.55); line-height: 1.65; }
+
+/* ══════════════════════
+   TEACHERS
+══════════════════════ */
+.teachers { background: var(--paper-warm); }
+.tgrid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px; margin-top: 52px;
+}
+.tcard {
+  background: var(--paper); border-radius: var(--r-lg);
+  border: 1.5px solid var(--rule); overflow: hidden;
+  transition: transform .25s var(--spring), box-shadow .2s;
+}
+.tcard:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.tcard-top {
+  padding: 28px 24px 24px;
+  background: linear-gradient(135deg, var(--blue-tint) 0%, #fff 80%);
+  border-bottom: 1px solid var(--rule); text-align: center;
+}
+.tcard-avatar {
+  width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 14px;
+  background: linear-gradient(135deg, var(--blue-pale), var(--blue-tint));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px; border: 3px solid rgba(37,99,235,.15);
+}
+.tcard-name { font-family: var(--f-display); font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.tcard-spec {
+  display: inline-block; padding: 4px 12px; border-radius: var(--r-full);
+  background: var(--blue); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .04em;
+}
+.tcard-bot { padding: 18px 22px; }
+.tcard-exp {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 600; color: var(--ink-40); margin-bottom: 10px;
+}
+.tcard-exp strong { color: var(--ink); }
+.tcard-bio { font-size: 13px; color: var(--ink-80); line-height: 1.65; }
+
+/* ══════════════════════
+   TESTIMONIALS
+══════════════════════ */
+.testimonials { background: var(--paper); }
+.tstgrid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 22px; margin-top: 52px;
+}
+.tstcard {
+  background: var(--paper); border-radius: var(--r-lg);
+  border: 1.5px solid var(--rule); padding: 28px;
+  position: relative; transition: box-shadow .2s, transform .25s var(--spring);
+}
+.tstcard:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+.tstcard::before {
+  content: '\201C';
+  position: absolute; top: 18px; right: 26px;
+  font-family: Georgia, serif; font-size: 64px; line-height: 1;
+  color: var(--blue); opacity: .15;
+}
+.tstcard-stars { color: var(--gold); font-size: 16px; margin-bottom: 14px; letter-spacing: 2px; }
+.tstcard-text { font-size: 15px; color: var(--ink-80); line-height: 1.7; margin-bottom: 22px; font-style: italic; }
+.tstcard-author { display: flex; align-items: center; gap: 12px; }
+.tstcard-av {
+  width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--blue), #60A5FA);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 800; font-size: 15px;
+}
+.tstcard-name { font-size: 14px; font-weight: 700; }
+.tstcard-role { font-size: 12px; color: var(--ink-40); }
+
+/* ══════════════════════
+   PROCESS
+══════════════════════ */
+.process { background: var(--blue); overflow: hidden; position: relative; }
+.process::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 70% at 80% 50%, rgba(255,255,255,.06) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 50% at 10% 80%, rgba(34,197,94,.15) 0%, transparent 60%);
+}
+.process-inner { position: relative; z-index: 1; }
+.process-steps {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; margin-top: 64px;
+}
+.pstep { text-align: center; }
+.pstep-num {
+  width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 28px;
+  border: 2px solid rgba(255,255,255,.3);
+  display: flex; align-items: center; justify-content: center; position: relative;
+}
+.pstep-num::before {
+  content: ''; position: absolute; inset: 4px; border-radius: 50%;
+  background: rgba(255,255,255,.12);
+}
+.pstep-n {
+  font-family: var(--f-display); font-size: 30px; font-weight: 900; color: #fff; position: relative;
+}
+.pstep-title { font-size: 19px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+.pstep-desc { font-size: 14px; color: rgba(255,255,255,.65); line-height: 1.65; }
+.process-connector {
+  display: flex; align-items: center; justify-content: center; gap: 0;
+  margin-top: 40px; position: relative;
+}
+/* arrows between steps */
+.pstep { position: relative; }
+.pstep:not(:last-child)::after {
+  content: '→';
+  position: absolute; right: -16px; top: 26px;
+  color: rgba(255,255,255,.3); font-size: 24px;
+}
+
+/* ══════════════════════
+   CTA BAND
+══════════════════════ */
+.ctaband {
+  padding: 100px 0; background: var(--paper);
+  text-align: center; position: relative;
+}
+.ctaband::before {
+  content: ''; position: absolute;
+  inset: 0; background: var(--paper-warm);
+  clip-path: polygon(0 15%, 100% 0, 100% 85%, 0 100%);
+}
+.ctaband-inner { position: relative; z-index: 1; }
+.cta-fire {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(239,68,68,.1); border: 1px solid rgba(239,68,68,.25);
+  color: #DC2626; font-size: 12px; font-weight: 800;
+  padding: 6px 16px; border-radius: var(--r-full);
+  letter-spacing: .04em; text-transform: uppercase; margin-bottom: 22px;
+}
+.ctaband h2 { margin-bottom: 14px; }
+.ctaband p { max-width: 500px; margin: 0 auto 36px; }
+.cta-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+/* ══════════════════════
+   FAQ
+══════════════════════ */
+.faq { background: var(--paper-warm); }
+.faq-list { max-width: 720px; margin: 52px auto 0; display: flex; flex-direction: column; gap: 10px; }
+.faq-item {
+  background: var(--paper); border-radius: var(--r-md);
+  border: 1.5px solid var(--rule); overflow: hidden;
+  transition: border-color .2s;
+}
+.faq-item.open { border-color: var(--blue); }
+.faq-q {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 22px; cursor: pointer; gap: 16px; user-select: none;
+}
+.faq-qt { font-size: 16px; font-weight: 600; color: var(--ink); }
+.faq-icon {
+  flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--blue-tint); color: var(--blue);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; line-height: 1; font-weight: 300;
+  transition: transform .3s var(--ease), background .2s, color .2s;
+}
+.faq-item.open .faq-icon { transform: rotate(45deg); background: var(--blue); color: #fff; }
+.faq-body { max-height: 0; overflow: hidden; transition: max-height .35s var(--ease); }
+.faq-item.open .faq-body { max-height: 300px; }
+.faq-ans { padding: 0 22px 18px; font-size: 15px; color: var(--ink-80); line-height: 1.7; }
+
+/* ══════════════════════
+   BRANCHES
+══════════════════════ */
+.branches { background: var(--paper); }
+.brgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 52px; }
+.brcard {
+  border-radius: var(--r-lg); overflow: hidden;
+  border: 1.5px solid var(--rule); transition: box-shadow .2s, border-color .2s;
+}
+.brcard:hover { box-shadow: var(--shadow-md); border-color: var(--blue-pale); }
+.brcard-map {
+  height: 210px; position: relative; background: #E8F0FE; overflow: hidden;
+}
+.brcard-map iframe { width: 100%; height: 100%; border: none; display: block; }
+.brcard-map-label {
+  position: absolute; top: 14px; left: 14px;
+  background: var(--blue); color: #fff;
+  padding: 5px 14px; border-radius: var(--r-full);
+  font-size: 12px; font-weight: 700;
+}
+.brcard-body { padding: 24px; }
+.brcard-name {
+  font-family: var(--f-display); font-size: 22px; font-weight: 700;
+  display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
+}
+.br-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+.brcard-rows { display: flex; flex-direction: column; gap: 9px; margin-bottom: 20px; }
+.brcard-row { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--ink-80); }
+.brcard-row .ic { flex-shrink: 0; font-size: 16px; }
+.brcard-btns { display: flex; gap: 10px; }
+
+/* ══════════════════════
+   CONTACT
+══════════════════════ */
+.contact { background: var(--paper-warm); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 52px; align-items: start; }
+.cf {
+  background: var(--paper); border-radius: var(--r-lg);
+  padding: 36px; border: 1.5px solid var(--rule);
+  box-shadow: var(--shadow-sm);
+}
+.cf h3 { font-family: var(--f-display); font-size: 24px; font-weight: 700; margin-bottom: 24px; }
+.fg { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; }
+.flabel { font-size: 12px; font-weight: 700; color: var(--ink); letter-spacing: .03em; }
+.finput, .fsel {
+  padding: 12px 16px; border: 1.5px solid var(--rule); border-radius: var(--r-md);
+  font-size: 15px; color: var(--ink); outline: none;
+  transition: border-color .15s, box-shadow .15s;
+  background: var(--paper); width: 100%;
+}
+.finput:focus, .fsel:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+.fsel { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748B' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+
+.cinfo { display: flex; flex-direction: column; gap: 28px; }
+.cinfo-block { }
+.cinfo-title { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-40); margin-bottom: 14px; }
+.citem { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.citem-icon {
+  width: 40px; height: 40px; border-radius: var(--r-sm); flex-shrink: 0;
+  background: var(--blue-tint); display: flex; align-items: center;
+  justify-content: center; font-size: 18px;
+}
+.citem a { font-size: 15px; font-weight: 600; color: var(--ink); transition: color .15s; }
+.citem a:hover { color: var(--blue); }
+.socials { display: flex; gap: 10px; flex-wrap: wrap; }
+.soc {
+  display: flex; align-items: center; gap: 7px;
+  padding: 9px 16px; border-radius: var(--r-sm);
+  border: 1.5px solid var(--rule); font-size: 13px; font-weight: 700;
+  color: var(--ink); transition: all .15s;
+}
+.soc:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-tint); }
+
+/* ══════════════════════
+   FOOTER
+══════════════════════ */
+.footer { background: var(--ink); padding: 64px 0 28px; }
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; margin-bottom: 52px;
+}
+.footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.footer-logo .logo-mark { background: linear-gradient(135deg, var(--blue), #3B82F6); }
+.footer-logo .logo-text { color: #fff; }
+.footer-desc { font-size: 14px; color: rgba(255,255,255,.45); line-height: 1.7; max-width: 280px; }
+.footer-col-h { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.35); margin-bottom: 18px; }
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-links a { font-size: 14px; color: rgba(255,255,255,.55); transition: color .15s; }
+.footer-links a:hover { color: #fff; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding-top: 28px; display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px;
+}
+.footer-copy { font-size: 13px; color: rgba(255,255,255,.3); }
+
+/* ══════════════════════
+   REVEAL ANIMATIONS
+══════════════════════ */
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .65s var(--ease), transform .65s var(--ease);
+}
+.reveal.in { opacity: 1; transform: none; }
+.reveal-d1 { transition-delay: .1s; }
+.reveal-d2 { transition-delay: .2s; }
+.reveal-d3 { transition-delay: .3s; }
+
+/* ══════════════════════
+   TOAST
+══════════════════════ */
+#toast {
+  display: none; position: fixed; bottom: 28px; right: 28px;
+  background: var(--green); color: #fff;
+  padding: 14px 24px; border-radius: var(--r-md);
+  font-size: 14px; font-weight: 700; z-index: 9999;
+  box-shadow: var(--shadow-green);
+  animation: toastIn .3s var(--spring);
+}
+@keyframes toastIn { from { transform: translateY(20px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ══════════════════════
+   RESPONSIVE
+══════════════════════ */
+@media (max-width: 1023px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-cards { display: none; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .about-visual { height: 320px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 767px) {
+  :root { --header-h: 64px; }
+  .sec { padding: 72px 0; }
+  .nav, .header-phone, .header-actions > .btn { display: none; }
+  .ham { display: flex; }
+  .hero-inner { padding: 40px 0; }
+  .trust-inner { flex-direction: column; }
+  .trust-cell::after { display: none; }
+  .process-steps { grid-template-columns: 1fr; }
+  .pstep::after { display: none; }
+  .brgrid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+  .hero-stats { gap: 24px; flex-wrap: wrap; }
+  .courses-grid { grid-template-columns: 1fr; }
+  .cta-btns { flex-direction: column; align-items: center; }
+}
+
+@media (max-width: 479px) {
+  .hero-ctas { flex-direction: column; }
+  .hero-ctas .btn { width: 100%; justify-content: center; }
+  .tstgrid { grid-template-columns: 1fr; }
+  .tgrid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════ HEADER ════════════ -->
+<header class="header" id="hdr">
+  <div class="wrap">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <div class="logo-mark"><span>B</span></div>
+        <div class="logo-text">BEU <em>Innovation</em></div>
+      </a>
+
+      <nav class="nav">
+        <a href="#courses"  class="nav-link" data-i18n="nav_courses">Kurslar</a>
+        <a href="#teachers" class="nav-link" data-i18n="nav_teachers">O'qituvchilar</a>
+        <a href="#branches" class="nav-link" data-i18n="nav_branches">Filiallar</a>
+        <a href="#contact"  class="nav-link" data-i18n="nav_contact">Aloqa</a>
+      </nav>
+
+      <a href="tel:+996556005599" class="header-phone">
+        <span class="ph-icon">📞</span>+996 556 005 599
+      </a>
+
+      <div class="header-actions">
+        <div class="lang-sw" id="langSw">
+          <button onclick="setLang('uz')" data-lang="uz">UZ</button>
+          <button onclick="setLang('ru')" data-lang="ru">RU</button>
+          <button onclick="setLang('kg')" data-lang="kg">KG</button>
+          <button onclick="setLang('en')" data-lang="en">EN</button>
+        </div>
+        <a href="#contact" class="btn btn-primary btn-sm" data-i18n="btn_signup">Ro'yxatdan o'tish</a>
+      </div>
+
+      <button class="ham" id="ham" onclick="toggleMob()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile nav -->
+<div class="mob-nav" id="mobNav">
+  <a href="#courses"  class="nav-link" onclick="toggleMob()" data-i18n="nav_courses">Kurslar</a>
+  <a href="#teachers" class="nav-link" onclick="toggleMob()" data-i18n="nav_teachers">O'qituvchilar</a>
+  <a href="#branches" class="nav-link" onclick="toggleMob()" data-i18n="nav_branches">Filiallar</a>
+  <a href="#contact"  class="nav-link" onclick="toggleMob()" data-i18n="nav_contact">Aloqa</a>
+  <a href="tel:+996556005599" class="nav-link">📞 +996 556 005 599</a>
+  <div class="lang-sw" id="langSwMob">
+    <button onclick="setLang('uz')" data-lang="uz">UZ</button>
+    <button onclick="setLang('ru')" data-lang="ru">RU</button>
+    <button onclick="setLang('kg')" data-lang="kg">KG</button>
+    <button onclick="setLang('en')" data-lang="en">EN</button>
+  </div>
+  <a href="#contact" class="btn btn-primary btn-full" onclick="toggleMob()" data-i18n="btn_signup">Ro'yxatdan o'tish</a>
+</div>
+
+<!-- ════════════ HERO ════════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-deco">BEU</div>
+
+  <div class="wrap" style="width:100%;position:relative;z-index:2;">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-loc" data-i18n="hero_loc">Uzgen, Osh — 2 ta filial</div>
+
+        <h1>
+          <span data-i18n="hero_h1a">Kelajagingiz</span><br>
+          <span class="accent" data-i18n="hero_h1b">shu yerda</span><br>
+          <span data-i18n="hero_h1c">boshlanadi</span>
+        </h1>
+
+        <p class="hero-sub" data-i18n="hero_sub">
+          Professional o'qituvchilar, zamonaviy kurslar va amaliy natijalar.<br>Til, IT, va ko'nikmalar — barchasi Uzgenda.
+        </p>
+
+        <div class="hero-free" data-i18n="hero_free">🎁 Birinchi dars mutlaqo bepul!</div>
+
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-green" data-i18n="btn_signup">Ro'yxatdan o'tish</a>
+          <a href="tel:+996556005599" class="btn btn-ghost" data-i18n="btn_call">📞 Qo'ng'iroq</a>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-n">500<span>+</span></div>
+            <div class="hero-stat-l" data-i18n="stat_students">O'quvchi</div>
+          </div>
+          <div>
+            <div class="hero-stat-n">10<span>+</span></div>
+            <div class="hero-stat-l" data-i18n="stat_teachers">O'qituvchi</div>
+          </div>
+          <div>
+            <div class="hero-stat-n">7</div>
+            <div class="hero-stat-l" data-i18n="stat_courses">Kurs turi</div>
+          </div>
+          <div>
+            <div class="hero-stat-n">2</div>
+            <div class="hero-stat-l" data-i18n="stat_branches">Filial</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-cards">
+        <div class="hcard">
+          <div class="hcard-icon">🌍</div>
+          <div>
+            <div class="hcard-title" data-i18n="hc1_t">Ingliz · Rus · Arab</div>
+            <div class="hcard-sub" data-i18n="hc1_s">Professional tillar</div>
+          </div>
+        </div>
+        <div class="hcard">
+          <div class="hcard-icon">💻</div>
+          <div>
+            <div class="hcard-title" data-i18n="hc2_t">IT va Sun'iy intellekt</div>
+            <div class="hcard-sub" data-i18n="hc2_s">Kelajak texnologiyalari</div>
+          </div>
+        </div>
+        <div class="hcard">
+          <div class="hcard-icon">🧮</div>
+          <div>
+            <div class="hcard-title" data-i18n="hc3_t">Mental arifmetika</div>
+            <div class="hcard-sub" data-i18n="hc3_s">Tez hisoblash va xotira</div>
+          </div>
+        </div>
+        <div class="hcard" style="background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.3);">
+          <div class="hcard-icon">🎓</div>
+          <div>
+            <div class="hcard-title" data-i18n="hc4_t">Birinchi dars — bepul</div>
+            <div class="hcard-sub" data-i18n="hc4_s">Hech qanday majburiyat yo'q</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ TRUST ════════════ -->
+<div class="trust">
+  <div class="wrap">
+    <div class="trust-inner">
+      <div class="trust-cell reveal">
+        <div class="trust-n">500+</div>
+        <div class="trust-l" data-i18n="tr_students">Muvaffaqiyatli o'quvchi</div>
+      </div>
+      <div class="trust-cell reveal reveal-d1">
+        <div class="trust-n">10+</div>
+        <div class="trust-l" data-i18n="tr_teachers">Tajribali o'qituvchi</div>
+      </div>
+      <div class="trust-cell reveal reveal-d2">
+        <div class="trust-n">2</div>
+        <div class="trust-l" data-i18n="tr_branches">Qulay filial</div>
+      </div>
+      <div class="trust-cell reveal reveal-d3">
+        <div class="trust-n">3</div>
+        <div class="trust-l" data-i18n="tr_months">Oy ichida natija</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ ABOUT ════════════ -->
+<section class="sec about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=700&q=80" alt="Ta'lim" loading="lazy">
+        <div class="about-badge">
+          <div class="about-badge-n">2024</div>
+          <div class="about-badge-l" data-i18n="ab_badge">dan beri ishlaymiz</div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-d1">
+        <div class="pill-label">✦ BEU Innovation</div>
+        <h2 class="disp-lg" data-i18n="ab_title">Zamonaviy ta'lim — real natijalar</h2>
+        <p class="body-lg" style="margin-top:16px;" data-i18n="ab_desc">
+          Biz shunchaki dars bermaymiz — kelajak uchun ko'nikma va bilim beramiz. Har bir o'quvchi individual e'tibor va amaliy bilim oladi.
+        </p>
+        <div class="about-pills" style="margin-top:28px;">
+          <div class="about-pill">
+            <div class="about-pill-icon">🎯</div>
+            <div>
+              <div class="about-pill-title" data-i18n="ap1_t">Natijaga yo'naltirilgan</div>
+              <div class="about-pill-sub" data-i18n="ap1_s">Har bir kurs aniq natijaga asoslanib tuzilgan</div>
+            </div>
+          </div>
+          <div class="about-pill">
+            <div class="about-pill-icon">💡</div>
+            <div>
+              <div class="about-pill-title" data-i18n="ap2_t">Amaliy ta'lim</div>
+              <div class="about-pill-sub" data-i18n="ap2_s">Nazariya emas — hayotda ishlatiladigan ko'nikmalar</div>
+            </div>
+          </div>
+          <div class="about-pill">
+            <div class="about-pill-icon">👥</div>
+            <div>
+              <div class="about-pill-title" data-i18n="ap3_t">Kichik va samarali guruhlar</div>
+              <div class="about-pill-sub" data-i18n="ap3_s">6-10 o'quvchi — har biriga alohida e'tibor</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ COURSES ════════════ -->
+<section class="sec courses" id="courses">
+  <div class="wrap">
+    <div class="courses-header">
+      <div>
+        <div class="pill-label" data-i18n="c_badge">📚 Kurslarimiz</div>
+        <h2 class="disp-lg" data-i18n="c_title">Siz uchun eng yaxshi kurslar</h2>
+      </div>
+      <p class="body-md" style="max-width:340px;" data-i18n="c_sub">Professional o'qituvchilar, zamonaviy usullar, kafolatlangan natija</p>
+    </div>
+
+    <div class="courses-grid">
+
+      <div class="ccard reveal">
+        <div class="ccard-img">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=70" alt="English" loading="lazy">
+          <div class="ccard-overlay"></div>
+          <div class="ccard-tag" data-i18n="cat_lang">Til kursi</div>
+          <div class="ccard-duration">⏱ <span data-i18n="dur_3">3 oy</span></div>
+        </div>
+        <div class="ccard-body">
+          <div class="ccard-name" data-i18n="c1_n">Ingliz tili</div>
+          <div class="ccard-sched">📅 <span data-i18n="sched">Haftada 3 marta</span></div>
+          <p class="ccard-desc" data-i18n="c1_d">Suhbatdan biznes inglizchagacha — barcha darajalar uchun professional til kursi</p>
+          <div class="ccard-foot">
+            <span class="ccard-cat" data-i18n="cat_lang">Til kursi</span>
+            <a href="#contact" class="btn btn-outline-blue btn-sm" data-i18n="btn_more">Batafsil</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ccard reveal reveal-d1">
+        <div class="ccard-img">
+          <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600&q=70" alt="Russian" loading="lazy">
+          <div class="ccard-overlay"></div>
+          <div class="ccard-tag" data-i18n="cat_lang">Til kursi</div>
+          <div class="ccard-duration">⏱ <span data-i18n="dur_3">3 oy</span></div>
+        </div>
+        <div class="ccard-body">
+          <div class="ccard-name" data-i18n="c2_n">Rus tili</div>
+          <div class="ccard-sched">📅 <span data-i18n="sched">Haftada 3 marta</span></div>
+          <p class="ccard-desc" data-i18n="c2_d">Rus tilini grammatikadan muloqotgacha o'rganing — ish va hayot uchun zarur ko'nikma</p>
+          <div class="ccard-foot">
+            <span class="ccard-cat" data-i18n="cat_lang">Til kursi</span>
+            <a href="#contact" class="btn btn-outline-blue btn-sm" data-i18n="btn_more">Batafsil</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ccard reveal reveal-d2">
+        <div class="ccard-img">
+          <img src="https://images.unsplash.com/photo-1597645587822-e99fa5d45d25?w=600&q=70" alt="Arabic" loading="lazy">
+          <div class="ccard-overlay"></div>
+          <div class="ccard-tag" data-i18n="cat_lang">Til kursi</div>
+          <div class="ccard-duration">⏱ <span data-i18n="dur_3">3 oy</span></div>
+        </div>
+        <div class="ccard-body">
+          <div class="ccard-name" data-i18n="c3_n">Arab tili</div>
+          <div class="ccard-sched">📅 <span data-i18n="sched">Haftada 3 marta</span></div>
+          <p class="ccard-desc" data-i18n="c3_d">Quron va muloqot arabchasi — malakali ustozlar bilan o'rganing</p>
+          <div class="ccard-foot">
+            <span class="ccard-cat" data-i18n="cat_lang">Til kursi</span>
+            <a href="#contact" class="btn btn-outline-blue btn-sm" data-i18n="btn_more">Batafsil</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ccard reveal">
+        <div class="ccard-img">
+          <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&q=70" alt="IT" loading="lazy">
+          <div class="ccard-overlay"></div>
+          <div class="ccard-tag" data-i18n="cat_it">IT / AI</div>
+          <div class="ccard-duration">⏱ <span data-i18n="dur_3">3 oy</span></div>
+        </div>
+        <div class="ccard-body">
+          <div class="ccard-name" data-i18n="c4_n">IT va Sun'iy intellekt</div>
+          <div class="ccard-sched">📅 <span data-i18n="sched">Haftada 3 marta</span></div>
+          <p class="ccard-desc" data-i18n="c4_d">Kompyuter savodxonligi, dasturlash asoslari va AI vositalari bilan ishlash</p>
+          <div class="ccard-foot">
+            <span class="ccard-cat" data-i18n="cat_it">IT / AI</span>
+            <a href="#contact" class="btn btn-outline-blue btn-sm" data-i18n="btn_more">Batafsil</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ccard reveal reveal-d1">
+        <div class="ccard-img">
+          <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&q=70" alt="Mental" loading="lazy">
+          <div class="ccard-overlay"></div>
+          <div class="ccard-tag" data-i18n="cat_mental">Aqliy</div>
+          <div class="ccard-duration">⏱ <span data-i18n="dur_3">3 oy</span></div>
+        </div>
+        <div class="ccard-body">
+          <div class="ccard-name" data-i18n="c5_n">Mental arifmetika</div>
+          <div class="ccard-sched">📅 <span data-i18n="sched">Haftada 3 marta</span></div>
+          <p class="ccard-desc" data-i18n="c5_d">Miyadagi tez hisoblash, xotira va diqqatni rivojlantirish — bolalar uchun ideal</p>
+          <div class="ccard-foot">
+            <span class="ccard-cat" data-i18n="cat_mental">Aqliy rivojlanish</span>
+            <a href="#contact" class="btn btn-outline-blue btn-sm" data-i18n="btn_more">Batafsil</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ccard reveal reveal-d2">
+        <div class="ccard-img">
+          <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=600&q=70" alt="School" loading="lazy">
+          <div class="ccard-overlay"></div>
+          <div class="ccard-tag" data-i18n="cat_prep">Tayyorlov</div>
+          <div class="ccard-duration">⏱ <span data-i18n="dur_3">3 oy</span></div>
+        </div>
+        <div class="ccard-body">
+          <div class="ccard-name" data-i18n="c6_n">Maktabga tayyorlov</div>
+          <div class="ccard-sched">📅 <span data-i18n="sched">Haftada 3 marta</span></div>
+          <p class="ccard-desc" data-i18n="c6_d">5-7 yoshli bolalarni maktabga har tomonlama tayyorlash — o'qish, yozish, hisoblash</p>
+          <div class="ccard-foot">
+            <span class="ccard-cat" data-i18n="cat_prep">Tayyorlov</span>
+            <a href="#contact" class="btn btn-outline-blue btn-sm" data-i18n="btn_more">Batafsil</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ccard reveal">
+        <div class="ccard-img">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=70" alt="Extra" loading="lazy">
+          <div class="ccard-overlay"></div>
+          <div class="ccard-tag" data-i18n="cat_extra">Yordam</div>
+          <div class="ccard-duration">⏱ <span data-i18n="dur_flex">Moslashuvchan</span></div>
+        </div>
+        <div class="ccard-body">
+          <div class="ccard-name" data-i18n="c7_n">Qo'shimcha darslar</div>
+          <div class="ccard-sched">📅 <span data-i18n="sched">Haftada 3 marta</span></div>
+          <p class="ccard-desc" data-i18n="c7_d">Maktab darslari bo'yicha yordam, uy vazifasi va zaif fanlarda qo'shimcha mashg'ulot</p>
+          <div class="ccard-foot">
+            <span class="ccard-cat" data-i18n="cat_extra">Maktab yordami</span>
+            <a href="#contact" class="btn btn-outline-blue btn-sm" data-i18n="btn_more">Batafsil</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ RESULTS ════════════ -->
+<section class="sec results" id="results">
+  <div class="wrap">
+    <div style="text-align:center;" class="reveal">
+      <div class="pill-label" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#93C5FD;" data-i18n="r_badge">🏆 Natijalar</div>
+      <h2 class="disp-lg" style="color:#fff;margin-top:4px;" data-i18n="r_title">O'quvchilarimiz nima erishadi?</h2>
+      <p class="body-lg" style="color:rgba(255,255,255,.55);margin-top:14px;max-width:520px;margin-left:auto;margin-right:auto;" data-i18n="r_sub">Kurs tugagandan so'ng har bir o'quvchi real hayotda ishlatiladigan ko'nikmaga ega bo'ladi</p>
+    </div>
+    <div class="results-grid">
+      <div class="rcard reveal">
+        <div class="rcard-icon">💻</div>
+        <div class="rcard-title" data-i18n="r1_t">Kompyuter ko'nikmalari</div>
+        <div class="rcard-desc" data-i18n="r1_d">Ofis dasturlari, internet va zamonaviy texnologiyalarni mustaqil ishlatish</div>
+      </div>
+      <div class="rcard reveal reveal-d1">
+        <div class="rcard-icon">🌐</div>
+        <div class="rcard-title" data-i18n="r2_t">Til bilimi</div>
+        <div class="rcard-desc" data-i18n="r2_d">O'rganilgan tilda erkin muloqot va o'z fikrini ravon ifodalash</div>
+      </div>
+      <div class="rcard reveal reveal-d2">
+        <div class="rcard-icon">🧠</div>
+        <div class="rcard-title" data-i18n="r3_t">Mustaqil o'rganish</div>
+        <div class="rcard-desc" data-i18n="r3_d">Yangi bilim olish va o'z-o'zini boshqarish ko'nikmasi — umrboqiy qiymat</div>
+      </div>
+      <div class="rcard reveal reveal-d3">
+        <div class="rcard-icon">🚀</div>
+        <div class="rcard-title" data-i18n="r4_t">Hayotda qo'llash</div>
+        <div class="rcard-desc" data-i18n="r4_d">Ish, biznes va kundalik hayotda bevosita ishlatiladigan amaliy bilimlar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ TEACHERS ════════════ -->
+<section class="sec teachers" id="teachers">
+  <div class="wrap">
+    <div style="text-align:center;" class="reveal">
+      <div class="pill-label" data-i18n="t_badge">👩‍🏫 O'qituvchilar</div>
+      <h2 class="disp-lg" data-i18n="t_title">Tajribali va fidoyi pedagoglar</h2>
+      <p class="body-md" style="max-width:500px;margin:14px auto 0;" data-i18n="t_sub">Har bir o'qituvchi o'z sohasining mutaxassisi va sizning muvaffaqiyatingizga chinakam sarmoyador</p>
+    </div>
+    <div class="tgrid">
+      <div class="tcard reveal">
+        <div class="tcard-top">
+          <div class="tcard-avatar">👩</div>
+          <div class="tcard-name" data-i18n="te1_n">Nilufar Yusupova</div>
+          <span class="tcard-spec" data-i18n="te1_sp">Ingliz tili</span>
+        </div>
+        <div class="tcard-bot">
+          <div class="tcard-exp">⭐ <strong>5+ <span data-i18n="yr">yil</span></strong>&nbsp;<span data-i18n="exp">tajriba</span></div>
+          <p class="tcard-bio" data-i18n="te1_b">IELTS 7.5 ball, xalqaro sertifikatlar egasi. O'quvchilarini suhbatdan imtihongacha tayyorlaydi.</p>
+        </div>
+      </div>
+      <div class="tcard reveal reveal-d1">
+        <div class="tcard-top">
+          <div class="tcard-avatar">👨</div>
+          <div class="tcard-name" data-i18n="te2_n">Sardor Toshmatov</div>
+          <span class="tcard-spec" data-i18n="te2_sp">IT va AI</span>
+        </div>
+        <div class="tcard-bot">
+          <div class="tcard-exp">⭐ <strong>7+ <span data-i18n="yr">yil</span></strong>&nbsp;<span data-i18n="exp">tajriba</span></div>
+          <p class="tcard-bio" data-i18n="te2_b">Dasturchi va IT mutaxassis. Python, AI va kompyuter savodxonligini amaliy usulda o'rgatadi.</p>
+        </div>
+      </div>
+      <div class="tcard reveal reveal-d2">
+        <div class="tcard-top">
+          <div class="tcard-avatar">👩</div>
+          <div class="tcard-name" data-i18n="te3_n">Zulfiya Rahimova</div>
+          <span class="tcard-spec" data-i18n="te3_sp">Arab tili</span>
+        </div>
+        <div class="tcard-bot">
+          <div class="tcard-exp">⭐ <strong>6+ <span data-i18n="yr">yil</span></strong>&nbsp;<span data-i18n="exp">tajriba</span></div>
+          <p class="tcard-bio" data-i18n="te3_b">Arab mamlakatlarida tahsil olgan. Quron arabchasini va muloqot tilini professional darajada o'qitadi.</p>
+        </div>
+      </div>
+      <div class="tcard reveal reveal-d3">
+        <div class="tcard-top">
+          <div class="tcard-avatar">👨</div>
+          <div class="tcard-name" data-i18n="te4_n">Bobur Mirzayev</div>
+          <span class="tcard-spec" data-i18n="te4_sp">Mental arifmetika</span>
+        </div>
+        <div class="tcard-bot">
+          <div class="tcard-exp">⭐ <strong>4+ <span data-i18n="yr">yil</span></strong>&nbsp;<span data-i18n="exp">tajriba</span></div>
+          <p class="tcard-bio" data-i18n="te4_b">Bolalar psixologiyasini chuqur tushungan mutaxassis. Abakus usuli bo'yicha sertifikatlangan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ TESTIMONIALS ════════════ -->
+<section class="sec testimonials" id="reviews">
+  <div class="wrap">
+    <div style="text-align:center;" class="reveal">
+      <div class="pill-label" data-i18n="ts_badge">⭐ Fikrlar</div>
+      <h2 class="disp-lg" data-i18n="ts_title">O'quvchilarimiz nima deydi?</h2>
+    </div>
+    <div class="tstgrid">
+      <div class="tstcard reveal">
+        <div class="tstcard-stars">★★★★★</div>
+        <p class="tstcard-text" data-i18n="ts1_t">BEU Innovation'da ingliz tilini o'rgandim. 3 oy ichida erkin gaplasha boshladim. Ustozlar juda mehribon va sabr-toqatli!</p>
+        <div class="tstcard-author">
+          <div class="tstcard-av">A</div>
+          <div>
+            <div class="tstcard-name" data-i18n="ts1_n">Aziza Karimova</div>
+            <div class="tstcard-role" data-i18n="ts1_r">O'quvchi, 16 yosh</div>
+          </div>
+        </div>
+      </div>
+      <div class="tstcard reveal reveal-d1">
+        <div class="tstcard-stars">★★★★★</div>
+        <p class="tstcard-text" data-i18n="ts2_t">O'g'lim mental arifmetika kursida juda tez rivojlandi. Endi u maktabda matematikadan eng yaxshi o'quvchilardan biri!</p>
+        <div class="tstcard-author">
+          <div class="tstcard-av">M</div>
+          <div>
+            <div class="tstcard-name" data-i18n="ts2_n">Muhammadali Eshmatov</div>
+            <div class="tstcard-role" data-i18n="ts2_r">Ota, farzandi 9 yoshda</div>
+          </div>
+        </div>
+      </div>
+      <div class="tstcard reveal reveal-d2">
+        <div class="tstcard-stars">★★★★★</div>
+        <p class="tstcard-text" data-i18n="ts3_t">IT kursidan keyin o'z biznesim uchun sayt qura oldim. Sardor ustoz amaliy ko'nikmalarni juda yaxshi o'rgatadi!</p>
+        <div class="tstcard-author">
+          <div class="tstcard-av">J</div>
+          <div>
+            <div class="tstcard-name" data-i18n="ts3_n">Jasur Tursunov</div>
+            <div class="tstcard-role" data-i18n="ts3_r">Kichik biznes egasi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ PROCESS ════════════ -->
+<section class="sec process" id="process">
+  <div class="wrap">
+    <div class="process-inner">
+      <div style="text-align:center;" class="reveal">
+        <div class="pill-label" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#93C5FD;" data-i18n="pr_badge">🗺️ Qanday boshlash</div>
+        <h2 class="disp-lg" style="color:#fff;" data-i18n="pr_title">3 qadam — va siz ichkaridasiz!</h2>
+        <p class="body-md" style="color:rgba(255,255,255,.6);max-width:460px;margin:14px auto 0;" data-i18n="pr_sub">Ro'yxatdan o'tishdan birinchi darsga qadar — oson va tez</p>
+      </div>
+      <div class="process-steps">
+        <div class="pstep reveal">
+          <div class="pstep-num"><span class="pstep-n">1</span></div>
+          <div class="pstep-title" data-i18n="ps1_t">Ro'yxatdan o'ting</div>
+          <p class="pstep-desc" data-i18n="ps1_d">Telefon yoki sayt orqali bog'laning — biz siz bilan tezda aloqaga chiqamiz</p>
+        </div>
+        <div class="pstep reveal reveal-d1">
+          <div class="pstep-num"><span class="pstep-n">2</span></div>
+          <div class="pstep-title" data-i18n="ps2_t">Bepul darsga keling</div>
+          <p class="pstep-desc" data-i18n="ps2_d">Birinchi dars mutlaqo bepul — sinab ko'ring va o'zingiz qaror qiling</p>
+        </div>
+        <div class="pstep reveal reveal-d2">
+          <div class="pstep-num"><span class="pstep-n">3</span></div>
+          <div class="pstep-title" data-i18n="ps3_t">Guruhga qo'shiling</div>
+          <p class="pstep-desc" data-i18n="ps3_d">O'zingizga mos guruh va jadvalda o'qishni boshlang</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CTA BAND ════════════ -->
+<section class="ctaband">
+  <div class="wrap">
+    <div class="ctaband-inner reveal">
+      <div class="cta-fire" data-i18n="cta_fire">🔥 O'rinlar cheklangan!</div>
+      <h2 class="disp-lg" data-i18n="cta_h">Bugun ro'yxatdan o'ting — ertaga kech bo'lishi mumkin</h2>
+      <p class="body-lg" data-i18n="cta_p">Birinchi bepul darsga yoziling va kelajagingizni bugun boshlang</p>
+      <div class="cta-btns">
+        <a href="#contact" class="btn btn-primary" data-i18n="btn_signup">Ro'yxatdan o'tish</a>
+        <a href="tel:+996556005599" class="btn btn-outline-blue" data-i18n="btn_call">📞 Qo'ng'iroq</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ FAQ ════════════ -->
+<section class="sec faq" id="faq">
+  <div class="wrap">
+    <div style="text-align:center;" class="reveal">
+      <div class="pill-label" data-i18n="fq_badge">❓ FAQ</div>
+      <h2 class="disp-lg" data-i18n="fq_title">Ko'p so'raladigan savollar</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-qt" data-i18n="fq1_q">Birinchi dars haqiqatan bepulmi?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-body"><p class="faq-ans" data-i18n="fq1_a">Ha, mutlaqo bepul. Birinchi darsda o'qituvchi bilan tanishasiz, darslashish uslubini ko'rasiz va o'zingizga mos kursni tanlay olasiz. Hech qanday majburiyat yo'q.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-qt" data-i18n="fq2_q">Guruhda nechta o'quvchi bo'ladi?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-body"><p class="faq-ans" data-i18n="fq2_a">Har bir guruhda 6-10 nafar o'quvchi bo'ladi. Bu har bir o'quvchiga individual e'tibor berishga imkon yaratadi.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-qt" data-i18n="fq3_q">Darslar qaysi vaqtda o'tkaziladi?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-body"><p class="faq-ans" data-i18n="fq3_a">Ertalabki, tushki va kechki guruhlar mavjud. O'z jadvalingizga mos keladigan vaqtni tanlashingiz mumkin. Haftada 3 marta dars o'tkaziladi.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-qt" data-i18n="fq4_q">Bolam uchun qaysi kurs mos?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-body"><p class="faq-ans" data-i18n="fq4_a">5-7 yoshli bolalar uchun maktabga tayyorlov va mental arifmetika kurslari ideal. 8+ yosh uchun tillar va IT kurslari ham mavjud. Biz bilan bog'laning — to'g'ri kursni tanlab beramiz.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-qt" data-i18n="fq5_q">To'lov qanday amalga oshiriladi?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-body"><p class="faq-ans" data-i18n="fq5_a">To'lov oylik asosda amalga oshiriladi. Naqd va bank o'tkazmasi orqali to'lash mumkin. Batafsil ma'lumot uchun biz bilan bog'laning.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ BRANCHES ════════════ -->
+<section class="sec branches" id="branches">
+  <div class="wrap">
+    <div style="text-align:center;" class="reveal">
+      <div class="pill-label" data-i18n="br_badge">📍 Filiallar</div>
+      <h2 class="disp-lg" data-i18n="br_title">Bizning filiallarimiz</h2>
+      <p class="body-md" style="max-width:480px;margin:14px auto 0;" data-i18n="br_sub">Ikkala filialimiz ham Uzgen shahrining qulay joylarida joylashgan</p>
+    </div>
+    <div class="brgrid">
+      <div class="brcard reveal">
+        <div class="brcard-map">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2985.3!2d73.3630!3d40.7670!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQ2JzAxLjIiTiA3M8KwMjEnNDYuOCJF!5e0!3m2!1sen!2skg!4v1!5m2!1sen!2skg" allowfullscreen loading="lazy"></iframe>
+          <div class="brcard-map-label">Yasrib</div>
+        </div>
+        <div class="brcard-body">
+          <div class="brcard-name"><div class="br-dot"></div>Yasrib <span data-i18n="br_branch" style="font-weight:400;font-family:var(--f-body);font-size:16px;color:var(--ink-40);">Filial</span></div>
+          <div class="brcard-rows">
+            <div class="brcard-row"><span class="ic">📍</span> S.Rahimov 2/1, Uzgen, Osh, Kyrgyzstan</div>
+            <div class="brcard-row"><span class="ic">📞</span> +996 556 005 599</div>
+            <div class="brcard-row"><span class="ic">🕐</span> <span data-i18n="br_hours">Dush–Shan: 8:00 – 20:00</span></div>
+          </div>
+          <div class="brcard-btns">
+            <a href="tel:+996556005599" class="btn btn-primary btn-sm" data-i18n="btn_call">Qo'ng'iroq</a>
+            <a href="https://wa.me/996556005599" class="btn btn-outline-blue btn-sm" target="_blank">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="brcard reveal reveal-d1">
+        <div class="brcard-map">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2985.3!2d73.3700!3d40.7700!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQ2JzEyLjAiTiA3M8KwMjInMTIuMCJF!5e0!3m2!1sen!2skg!4v1!5m2!1sen!2skg" allowfullscreen loading="lazy"></iframe>
+          <div class="brcard-map-label">Sharipov</div>
+        </div>
+        <div class="brcard-body">
+          <div class="brcard-name"><div class="br-dot"></div>Sharipov <span data-i18n="br_branch" style="font-weight:400;font-family:var(--f-body);font-size:16px;color:var(--ink-40);">Filial</span></div>
+          <div class="brcard-rows">
+            <div class="brcard-row"><span class="ic">📍</span> Mirzarahimov 28, Uzgen, Osh, Kyrgyzstan</div>
+            <div class="brcard-row"><span class="ic">📞</span> +996 995 005 599</div>
+            <div class="brcard-row"><span class="ic">🕐</span> <span data-i18n="br_hours">Dush–Shan: 8:00 – 20:00</span></div>
+          </div>
+          <div class="brcard-btns">
+            <a href="tel:+996995005599" class="btn btn-primary btn-sm" data-i18n="btn_call">Qo'ng'iroq</a>
+            <a href="https://wa.me/996995005599" class="btn btn-outline-blue btn-sm" target="_blank">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CONTACT ════════════ -->
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div style="text-align:center;" class="reveal">
+      <div class="pill-label" data-i18n="ct_badge">✉️ Aloqa</div>
+      <h2 class="disp-lg" data-i18n="ct_title">Biz bilan bog'laning</h2>
+      <p class="body-md" style="max-width:460px;margin:14px auto 0;" data-i18n="ct_sub">Savollaringiz bormi? Har kuni javob berishga tayyormiz</p>
+    </div>
+    <div class="contact-grid">
+      <div class="cf reveal">
+        <h3 data-i18n="cf_title">Ro'yxatdan o'ting</h3>
+        <div class="fg">
+          <label class="flabel" data-i18n="cf_name_l">Ismingiz</label>
+          <input type="text" class="finput" data-i18n-ph="cf_name_ph" placeholder="Ismingizni kiriting">
+        </div>
+        <div class="fg">
+          <label class="flabel" data-i18n="cf_phone_l">Telefon</label>
+          <input type="tel" class="finput" placeholder="+996 XXX XXX XXX">
+        </div>
+        <div class="fg">
+          <label class="flabel" data-i18n="cf_course_l">Kurs</label>
+          <select class="fsel">
+            <option data-i18n="c1_n">Ingliz tili</option>
+            <option data-i18n="c2_n">Rus tili</option>
+            <option data-i18n="c3_n">Arab tili</option>
+            <option data-i18n="c4_n">IT va Sun'iy intellekt</option>
+            <option data-i18n="c5_n">Mental arifmetika</option>
+            <option data-i18n="c6_n">Maktabga tayyorlov</option>
+            <option data-i18n="c7_n">Qo'shimcha darslar</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-full" style="margin-top:8px;" onclick="submitForm()" data-i18n="btn_submit">Yuborish →</button>
+      </div>
+
+      <div class="cinfo reveal reveal-d1">
+        <div class="cinfo-block">
+          <div class="cinfo-title" data-i18n="ci_phones">Telefon raqamlar</div>
+          <div class="citem"><div class="citem-icon">📞</div><div><a href="tel:+996556005599">+996 556 005 599</a></div></div>
+          <div class="citem"><div class="citem-icon">📞</div><div><a href="tel:+996995005599">+996 995 005 599</a></div></div>
+        </div>
+        <div class="cinfo-block">
+          <div class="cinfo-title" data-i18n="ci_social">Ijtimoiy tarmoqlar</div>
+          <div class="socials">
+            <a href="https://instagram.com/beu_innovatsiya" class="soc" target="_blank">📸 @beu_innovatsiya</a>
+            <a href="https://t.me/+996556005599" class="soc" target="_blank">✈️ Telegram</a>
+            <a href="https://wa.me/996556005599" class="soc" target="_blank">💬 WhatsApp</a>
+          </div>
+        </div>
+        <div class="cinfo-block">
+          <div class="cinfo-title" data-i18n="ci_addr">Manzil</div>
+          <div class="citem"><div class="citem-icon">📍</div><div style="font-size:14px;color:var(--ink-80);">Uzgen, Osh viloyati, Qirg'iziston</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <div class="logo-mark"><span>B</span></div>
+          <div class="logo-text">BEU <em>Innovation</em></div>
+        </div>
+        <p class="footer-desc" data-i18n="ft_desc">Zamonaviy ta'lim markazi. Uzgen, Osh viloyati, Qirg'iziston. Bilim — kelajakka eng yaxshi investitsiya.</p>
+      </div>
+      <div>
+        <div class="footer-col-h" data-i18n="ft_links">Havolalar</div>
+        <div class="footer-links">
+          <a href="#courses" data-i18n="nav_courses">Kurslar</a>
+          <a href="#teachers" data-i18n="nav_teachers">O'qituvchilar</a>
+          <a href="#branches" data-i18n="nav_branches">Filiallar</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact" data-i18n="nav_contact">Aloqa</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-h" data-i18n="ft_contacts">Aloqa</div>
+        <div class="footer-links">
+          <a href="tel:+996556005599">+996 556 005 599</a>
+          <a href="tel:+996995005599">+996 995 005 599</a>
+          <a href="https://instagram.com/beu_innovatsiya" target="_blank">@beu_innovatsiya</a>
+          <a href="https://t.me/+996556005599" target="_blank">Telegram</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2024–2025 BEU Innovation. <span data-i18n="ft_rights">Barcha huquqlar himoyalangan.</span></div>
+      <div class="footer-copy">Uzgen, Osh, Kyrgyzstan</div>
+    </div>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+/* ══════════════════════════════════════════
+   TRANSLATIONS
+══════════════════════════════════════════ */
+const T = {
+uz: {
+  nav_courses:"Kurslar", nav_teachers:"O'qituvchilar", nav_branches:"Filiallar", nav_contact:"Aloqa",
+  btn_signup:"Ro'yxatdan o'tish", btn_call:"📞 Qo'ng'iroq", btn_more:"Batafsil", btn_submit:"Yuborish →",
+  hero_loc:"Uzgen, Osh — 2 ta filial",
+  hero_h1a:"Kelajagingiz", hero_h1b:"shu yerda", hero_h1c:"boshlanadi",
+  hero_sub:"Professional o'qituvchilar, zamonaviy kurslar va amaliy natijalar.\nTil, IT, va ko'nikmalar — barchasi Uzgenda.",
+  hero_free:"🎁 Birinchi dars mutlaqo bepul!",
+  stat_students:"O'quvchi", stat_teachers:"O'qituvchi", stat_courses:"Kurs turi", stat_branches:"Filial",
+  hc1_t:"Ingliz · Rus · Arab", hc1_s:"Professional tillar",
+  hc2_t:"IT va Sun'iy intellekt", hc2_s:"Kelajak texnologiyalari",
+  hc3_t:"Mental arifmetika", hc3_s:"Tez hisoblash va xotira",
+  hc4_t:"Birinchi dars — bepul", hc4_s:"Hech qanday majburiyat yo'q",
+  tr_students:"Muvaffaqiyatli o'quvchi", tr_teachers:"Tajribali o'qituvchi", tr_branches:"Qulay filial", tr_months:"Oy ichida natija",
+  ab_badge:"dan beri ishlaymiz",
+  ab_title:"Zamonaviy ta'lim — real natijalar",
+  ab_desc:"Biz shunchaki dars bermaymiz — kelajak uchun ko'nikma va bilim beramiz. Har bir o'quvchi individual e'tibor va amaliy bilim oladi.",
+  ap1_t:"Natijaga yo'naltirilgan", ap1_s:"Har bir kurs aniq natijaga asoslanib tuzilgan",
+  ap2_t:"Amaliy ta'lim", ap2_s:"Nazariya emas — hayotda ishlatiladigan ko'nikmalar",
+  ap3_t:"Kichik va samarali guruhlar", ap3_s:"6-10 o'quvchi — har biriga alohida e'tibor",
+  c_badge:"📚 Kurslarimiz", c_title:"Siz uchun eng yaxshi kurslar", c_sub:"Professional o'qituvchilar, zamonaviy usullar, kafolatlangan natija",
+  cat_lang:"Til kursi", cat_it:"IT / AI", cat_mental:"Aqliy", cat_prep:"Tayyorlov", cat_extra:"Yordam",
+  dur_3:"3 oy", dur_flex:"Moslashuvchan", sched:"Haftada 3 marta",
+  c1_n:"Ingliz tili", c1_d:"Suhbatdan biznes inglizchagacha — barcha darajalar uchun professional til kursi",
+  c2_n:"Rus tili", c2_d:"Rus tilini grammatikadan muloqotgacha o'rganing — ish va hayot uchun zarur ko'nikma",
+  c3_n:"Arab tili", c3_d:"Quron va muloqot arabchasi — malakali ustozlar bilan o'rganing",
+  c4_n:"IT va Sun'iy intellekt", c4_d:"Kompyuter savodxonligi, dasturlash asoslari va AI vositalari bilan ishlash",
+  c5_n:"Mental arifmetika", c5_d:"Miyadagi tez hisoblash, xotira va diqqatni rivojlantirish — bolalar uchun ideal",
+  c6_n:"Maktabga tayyorlov", c6_d:"5-7 yoshli bolalarni maktabga har tomonlama tayyorlash — o'qish, yozish, hisoblash",
+  c7_n:"Qo'shimcha darslar", c7_d:"Maktab darslari bo'yicha yordam, uy vazifasi va zaif fanlarda qo'shimcha mashg'ulot",
+  r_badge:"🏆 Natijalar", r_title:"O'quvchilarimiz nima erishadi?", r_sub:"Kurs tugagandan so'ng har bir o'quvchi real hayotda ishlatiladigan ko'nikmaga ega bo'ladi",
+  r1_t:"Kompyuter ko'nikmalari", r1_d:"Ofis dasturlari, internet va zamonaviy texnologiyalarni mustaqil ishlatish",
+  r2_t:"Til bilimi", r2_d:"O'rganilgan tilda erkin muloqot va o'z fikrini ravon ifodalash",
+  r3_t:"Mustaqil o'rganish", r3_d:"Yangi bilim olish va o'z-o'zini boshqarish ko'nikmasi — umrboqiy qiymat",
+  r4_t:"Hayotda qo'llash", r4_d:"Ish, biznes va kundalik hayotda bevosita ishlatiladigan amaliy bilimlar",
+  t_badge:"👩‍🏫 O'qituvchilar", t_title:"Tajribali va fidoyi pedagoglar", t_sub:"Har bir o'qituvchi o'z sohasining mutaxassisi va sizning muvaffaqiyatingizga chinakam sarmoyador",
+  te1_n:"Nilufar Yusupova", te1_sp:"Ingliz tili", te1_b:"IELTS 7.5 ball, xalqaro sertifikatlar egasi. O'quvchilarini suhbatdan imtihongacha tayyorlaydi.",
+  te2_n:"Sardor Toshmatov", te2_sp:"IT va AI", te2_b:"Dasturchi va IT mutaxassis. Python, AI va kompyuter savodxonligini amaliy usulda o'rgatadi.",
+  te3_n:"Zulfiya Rahimova", te3_sp:"Arab tili", te3_b:"Arab mamlakatlarida tahsil olgan. Quron arabchasini va muloqot tilini professional darajada o'qitadi.",
+  te4_n:"Bobur Mirzayev", te4_sp:"Mental arifmetika", te4_b:"Bolalar psixologiyasini chuqur tushungan mutaxassis. Abakus usuli bo'yicha sertifikatlangan.",
+  yr:"yil", exp:"tajriba",
+  ts_badge:"⭐ Fikrlar", ts_title:"O'quvchilarimiz nima deydi?",
+  ts1_t:"BEU Innovation'da ingliz tilini o'rgandim. 3 oy ichida erkin gaplasha boshladim. Ustozlar juda mehribon va sabr-toqatli!",
+  ts1_n:"Aziza Karimova", ts1_r:"O'quvchi, 16 yosh",
+  ts2_t:"O'g'lim mental arifmetika kursida juda tez rivojlandi. Endi u maktabda matematikadan eng yaxshi o'quvchilardan biri!",
+  ts2_n:"Muhammadali Eshmatov", ts2_r:"Ota, farzandi 9 yoshda",
+  ts3_t:"IT kursidan keyin o'z biznesim uchun sayt qura oldim. Sardor ustoz amaliy ko'nikmalarni juda yaxshi o'rgatadi!",
+  ts3_n:"Jasur Tursunov", ts3_r:"Kichik biznes egasi",
+  pr_badge:"🗺️ Qanday boshlash", pr_title:"3 qadam — va siz ichkaridasiz!", pr_sub:"Ro'yxatdan o'tishdan birinchi darsga qadar — oson va tez",
+  ps1_t:"Ro'yxatdan o'ting", ps1_d:"Telefon yoki sayt orqali bog'laning — biz siz bilan tezda aloqaga chiqamiz",
+  ps2_t:"Bepul darsga keling", ps2_d:"Birinchi dars mutlaqo bepul — sinab ko'ring va o'zingiz qaror qiling",
+  ps3_t:"Guruhga qo'shiling", ps3_d:"O'zingizga mos guruh va jadvalda o'qishni boshlang",
+  cta_fire:"🔥 O'rinlar cheklangan!", cta_h:"Bugun ro'yxatdan o'ting — ertaga kech bo'lishi mumkin", cta_p:"Birinchi bepul darsga yoziling va kelajagingizni bugun boshlang",
+  fq_badge:"❓ FAQ", fq_title:"Ko'p so'raladigan savollar",
+  fq1_q:"Birinchi dars haqiqatan bepulmi?", fq1_a:"Ha, mutlaqo bepul. Birinchi darsda o'qituvchi bilan tanishasiz, darslashish uslubini ko'rasiz va o'zingizga mos kursni tanlay olasiz. Hech qanday majburiyat yo'q.",
+  fq2_q:"Guruhda nechta o'quvchi bo'ladi?", fq2_a:"Har bir guruhda 6-10 nafar o'quvchi bo'ladi. Bu har bir o'quvchiga individual e'tibor berishga imkon yaratadi.",
+  fq3_q:"Darslar qaysi vaqtda o'tkaziladi?", fq3_a:"Ertalabki, tushki va kechki guruhlar mavjud. O'z jadvalingizga mos keladigan vaqtni tanlashingiz mumkin. Haftada 3 marta dars o'tkaziladi.",
+  fq4_q:"Bolam uchun qaysi kurs mos?", fq4_a:"5-7 yoshli bolalar uchun maktabga tayyorlov va mental arifmetika kurslari ideal. 8+ yosh uchun tillar va IT kurslari ham mavjud. Biz bilan bog'laning — to'g'ri kursni tanlab beramiz.",
+  fq5_q:"To'lov qanday amalga oshiriladi?", fq5_a:"To'lov oylik asosda amalga oshiriladi. Naqd va bank o'tkazmasi orqali to'lash mumkin. Batafsil ma'lumot uchun biz bilan bog'laning.",
+  br_badge:"📍 Filiallar", br_title:"Bizning filiallarimiz", br_sub:"Ikkala filialimiz ham Uzgen shahrining qulay joylarida joylashgan",
+  br_branch:"Filial", br_hours:"Dush–Shan: 8:00 – 20:00",
+  ct_badge:"✉️ Aloqa", ct_title:"Biz bilan bog'laning", ct_sub:"Savollaringiz bormi? Har kuni javob berishga tayyormiz",
+  cf_title:"Ro'yxatdan o'ting", cf_name_l:"Ismingiz", cf_name_ph:"Ismingizni kiriting", cf_phone_l:"Telefon", cf_course_l:"Kurs",
+  ci_phones:"Telefon raqamlar", ci_social:"Ijtimoiy tarmoqlar", ci_addr:"Manzil",
+  ft_desc:"Zamonaviy ta'lim markazi. Uzgen, Osh viloyati, Qirg'iziston. Bilim — kelajakka eng yaxshi investitsiya.",
+  ft_links:"Havolalar", ft_contacts:"Aloqa", ft_rights:"Barcha huquqlar himoyalangan.",
+  toast:"✅ Muvaffaqiyatli yuborildi! Tez orada siz bilan bog'lanamiz."
+},
+ru: {
+  nav_courses:"Курсы", nav_teachers:"Учителя", nav_branches:"Филиалы", nav_contact:"Контакты",
+  btn_signup:"Записаться", btn_call:"📞 Позвонить", btn_more:"Подробнее", btn_submit:"Отправить →",
+  hero_loc:"Узген, Ош — 2 филиала",
+  hero_h1a:"Ваше будущее", hero_h1b:"начинается", hero_h1c:"здесь",
+  hero_sub:"Профессиональные педагоги, современные курсы и практические результаты.\nЯзыки, IT и навыки — всё в Узгене.",
+  hero_free:"🎁 Первый урок абсолютно бесплатно!",
+  stat_students:"Учеников", stat_teachers:"Учителей", stat_courses:"Видов курсов", stat_branches:"Филиала",
+  hc1_t:"Английский · Русский · Арабский", hc1_s:"Профессиональные языки",
+  hc2_t:"IT и Искусственный интеллект", hc2_s:"Технологии будущего",
+  hc3_t:"Ментальная арифметика", hc3_s:"Быстрый счёт и память",
+  hc4_t:"Первый урок — бесплатно", hc4_s:"Никаких обязательств",
+  tr_students:"Успешных учеников", tr_teachers:"Опытных учителей", tr_branches:"Удобных филиала", tr_months:"Результат за месяцы",
+  ab_badge:"работаем с",
+  ab_title:"Современное образование — реальные результаты",
+  ab_desc:"Мы не просто преподаём — мы даём навыки для будущего. Каждый ученик получает индивидуальное внимание и практические знания.",
+  ap1_t:"Ориентированность на результат", ap1_s:"Каждый курс построен на чётких целях и результатах",
+  ap2_t:"Практическое обучение", ap2_s:"Не теория — навыки, применимые в реальной жизни",
+  ap3_t:"Малые эффективные группы", ap3_s:"6-10 учеников — индивидуальное внимание каждому",
+  c_badge:"📚 Наши курсы", c_title:"Лучшие курсы для вас", c_sub:"Профессиональные педагоги, современные методики, гарантированный результат",
+  cat_lang:"Языковой курс", cat_it:"IT / AI", cat_mental:"Умственный", cat_prep:"Подготовка", cat_extra:"Помощь",
+  dur_3:"3 месяца", dur_flex:"Гибко", sched:"3 раза в неделю",
+  c1_n:"Английский язык", c1_d:"От разговорного до бизнес-английского — профессиональный курс для всех уровней",
+  c2_n:"Русский язык", c2_d:"Изучайте русский от грамматики до общения — необходимый навык для работы и жизни",
+  c3_n:"Арабский язык", c3_d:"Коранический и разговорный арабский — учитесь с квалифицированными преподавателями",
+  c4_n:"IT и Искусственный интеллект", c4_d:"Компьютерная грамотность, основы программирования и работа с инструментами ИИ",
+  c5_n:"Ментальная арифметика", c5_d:"Быстрый устный счёт, развитие памяти и внимания — идеально для детей",
+  c6_n:"Подготовка к школе", c6_d:"Всесторонняя подготовка детей 5-7 лет — чтение, письмо, счёт",
+  c7_n:"Дополнительные занятия", c7_d:"Помощь с уроками, домашними заданиями и слабыми предметами",
+  r_badge:"🏆 Результаты", r_title:"Чего достигнут наши ученики?", r_sub:"После каждого курса ученики получают практические навыки и знания",
+  r1_t:"Компьютерные навыки", r1_d:"Самостоятельное использование офисных программ, интернета и современных технологий",
+  r2_t:"Знание языка", r2_d:"Свободное общение и выражение мыслей на изученном языке",
+  r3_t:"Самостоятельное обучение", r3_d:"Умение получать новые знания и управлять собой — ценность на всю жизнь",
+  r4_t:"Применение в жизни", r4_d:"Практические знания, применяемые в работе, бизнесе и повседневной жизни",
+  t_badge:"👩‍🏫 Учителя", t_title:"Опытные и преданные педагоги", t_sub:"Каждый учитель — специалист в своей области и вложен в ваш успех",
+  te1_n:"Нилуфар Юсупова", te1_sp:"Английский язык", te1_b:"IELTS 7.5, обладатель международных сертификатов. Готовит учеников от разговорного до экзаменационного уровня.",
+  te2_n:"Сардор Тошматов", te2_sp:"IT и ИИ", te2_b:"Программист и IT-специалист. Преподаёт Python, ИИ и компьютерную грамотность практическими методами.",
+  te3_n:"Зулфия Рахимова", te3_sp:"Арабский язык", te3_b:"Получила образование в арабских странах. Профессионально преподаёт коранический и разговорный арабский.",
+  te4_n:"Бобур Мирзаев", te4_sp:"Ментальная арифметика", te4_b:"Специалист с глубоким пониманием детской психологии. Сертифицирован по методу абакуса.",
+  yr:"лет", exp:"опыта",
+  ts_badge:"⭐ Отзывы", ts_title:"Что говорят наши ученики?",
+  ts1_t:"Я выучила английский в BEU Innovation. Уже через 3 месяца начала свободно говорить. Учителя очень добрые и терпеливые!",
+  ts1_n:"Азиза Каримова", ts1_r:"Ученица, 16 лет",
+  ts2_t:"Мой сын очень быстро развился на курсе ментальной арифметики. Теперь он один из лучших по математике в школе!",
+  ts2_n:"Мухаммадали Эшматов", ts2_r:"Отец, сыну 9 лет",
+  ts3_t:"После курса IT смог создать сайт для своего бизнеса. Устаз Сардор очень хорошо обучает практическим навыкам!",
+  ts3_n:"Жасур Турсунов", ts3_r:"Владелец малого бизнеса",
+  pr_badge:"🗺️ Как начать", pr_title:"3 шага — и вы внутри!", pr_sub:"От регистрации до первого урока — легко и быстро",
+  ps1_t:"Зарегистрируйтесь", ps1_d:"Позвоните или оставьте заявку — мы свяжемся с вами очень быстро",
+  ps2_t:"Приходите на бесплатный урок", ps2_d:"Первый урок абсолютно бесплатный — попробуйте и решайте сами",
+  ps3_t:"Присоединяйтесь к группе", ps3_d:"Начните учёбу в группе и расписании, которое подходит именно вам",
+  cta_fire:"🔥 Места ограничены!", cta_h:"Запишитесь сегодня — завтра может быть поздно", cta_p:"Запишитесь на первый бесплатный урок и начните своё будущее сегодня",
+  fq_badge:"❓ FAQ", fq_title:"Часто задаваемые вопросы",
+  fq1_q:"Первый урок действительно бесплатный?", fq1_a:"Да, абсолютно бесплатно. На первом уроке вы познакомитесь с учителем, увидите методику и сможете выбрать подходящий курс. Никаких обязательств.",
+  fq2_q:"Сколько учеников в группе?", fq2_a:"В каждой группе 6-10 учеников. Это позволяет уделять индивидуальное внимание каждому.",
+  fq3_q:"В какое время проводятся занятия?", fq3_a:"Доступны утренние, дневные и вечерние группы. Вы можете выбрать удобное время. Занятия 3 раза в неделю.",
+  fq4_q:"Какой курс подходит для моего ребёнка?", fq4_a:"Для детей 5-7 лет идеально подходит подготовка к школе и ментальная арифметика. Для 8+ лет доступны языковые и IT-курсы.",
+  fq5_q:"Как осуществляется оплата?", fq5_a:"Оплата производится ежемесячно. Возможна оплата наличными и банковским переводом. Свяжитесь с нами для подробностей.",
+  br_badge:"📍 Филиалы", br_title:"Наши филиалы", br_sub:"Оба наших филиала расположены в удобных местах города Узген",
+  br_branch:"Филиал", br_hours:"Пн–Сб: 8:00 – 20:00",
+  ct_badge:"✉️ Контакты", ct_title:"Свяжитесь с нами", ct_sub:"Есть вопросы? Мы готовы отвечать каждый день",
+  cf_title:"Записаться на курс", cf_name_l:"Ваше имя", cf_name_ph:"Введите ваше имя", cf_phone_l:"Телефон", cf_course_l:"Курс",
+  ci_phones:"Телефоны", ci_social:"Социальные сети", ci_addr:"Адрес",
+  ft_desc:"Современный образовательный центр. Узген, Ошская область, Кыргызстан. Знание — лучшая инвестиция в будущее.",
+  ft_links:"Ссылки", ft_contacts:"Контакты", ft_rights:"Все права защищены.",
+  toast:"✅ Успешно отправлено! Мы свяжемся с вами в ближайшее время."
+},
+kg: {
+  nav_courses:"Курстар", nav_teachers:"Мугалимдер", nav_branches:"Филиалдар", nav_contact:"Байланыш",
+  btn_signup:"Катталуу", btn_call:"📞 Чалуу", btn_more:"Толугураак", btn_submit:"Жөнөтүү →",
+  hero_loc:"Өзгөн, Ош — 2 филиал",
+  hero_h1a:"Келечегиңиз", hero_h1b:"ушул жерде", hero_h1c:"башталат",
+  hero_sub:"Кесипкөй мугалимдер, заманбап курстар жана практикалык натыйжалар.\nТил, IT жана көндүмдөр — баары Өзгөндө.",
+  hero_free:"🎁 Биринчи сабак такыр бекер!",
+  stat_students:"Окуучу", stat_teachers:"Мугалим", stat_courses:"Курс түрү", stat_branches:"Филиал",
+  hc1_t:"Англис · Орус · Арап", hc1_s:"Кесипкөй тилдер",
+  hc2_t:"IT жана Жасалма интеллект", hc2_s:"Келечектин технологиялары",
+  hc3_t:"Ментал арифметика", hc3_s:"Тез эсептөө жана эс",
+  hc4_t:"Биринчи сабак — бекер", hc4_s:"Эч кандай милдеттенме жок",
+  tr_students:"Ийгиликтүү окуучу", tr_teachers:"Тажрыйбалуу мугалим", tr_branches:"Ыңгайлуу филиал", tr_months:"Айда натыйжа",
+  ab_badge:"жылдан бери иштейбиз",
+  ab_title:"Заманбап билим — чыныгы натыйжалар",
+  ab_desc:"Биз жөн гана сабак бербейбиз — келечек үчүн көндүм жана билим беребиз. Ар бир окуучу жеке көңүл жана практикалык билим алат.",
+  ap1_t:"Натыйжага багытталган", ap1_s:"Ар бир курс так натыйжага негизделип түзүлгөн",
+  ap2_t:"Практикалык билим", ap2_s:"Теория эмес — жашоодо колдонулуучу көндүмдөр",
+  ap3_t:"Кичинекей натыйжалуу топтор", ap3_s:"6-10 окуучу — ар биrine жеке көңүл",
+  c_badge:"📚 Курстарыбыз", c_title:"Сиз үчүн эң жакшы курстар", c_sub:"Кесипкөй мугалимдер, заманбап ыкмалар, кепилдикке алынган натыйжа",
+  cat_lang:"Тил курсу", cat_it:"IT / AI", cat_mental:"Акыл", cat_prep:"Даярдоо", cat_extra:"Жардам",
+  dur_3:"3 ай", dur_flex:"Ийкемдүү", sched:"Жумасына 3 жолу",
+  c1_n:"Англис тили", c1_d:"Сүйлөшүүдөн бизнес англисчесине чейин — бардык деңгээл үчүн профессионал тил курсу",
+  c2_n:"Орус тили", c2_d:"Орус тилин грамматикадан сүйлөшүүгө чейин үйрөнүңүз — иш жана жашоо үчүн зарыл",
+  c3_n:"Арап тили", c3_d:"Куран жана сүйлөшүү арапчасы — квалификациялуу устаздар менен үйрөнүңүз",
+  c4_n:"IT жана Жасалма интеллект", c4_d:"Компьютер сабаттуулугу, программалоонун негиздери жана AI куралдар менен иштөө",
+  c5_n:"Ментал арифметика", c5_d:"Мыкты эсептөө, эс жана көңүлдү өнүктүрүү — балдар үчүн идеал",
+  c6_n:"Мектепке даярдоо", c6_d:"5-7 жаштагы балдарды мектепке жан-жактуу даярдоо — окуу, жазуу, эсептөө",
+  c7_n:"Кошумча сабактар", c7_d:"Мектеп сабактары боюнча жардам, үй тапшырмасы жана алсыз предметтер",
+  r_badge:"🏆 Натыйжалар", r_title:"Окуучуларыбыз эмнеге жетет?", r_sub:"Курс бүткөндөн кийин ар бир окуучу чыныгы жашоодо колдонулуучу көндүмгө ээ болот",
+  r1_t:"Компьютер көндүмдөрү", r1_d:"Офистик программаларды, интернетти жана заманбап технологияларды өз алдынча колдонуу",
+  r2_t:"Тил билими", r2_d:"Үйрөнгөн тилде эркин сүйлөшүү жана ой-пикирин равон айтуу",
+  r3_t:"Өз алдынча үйрөнүү", r3_d:"Жаңы билим алуу жана өзүн башкаруу көндүмү — өмүрлүк баа",
+  r4_t:"Жашоодо колдонуу", r4_d:"Иш, бизнес жана күнүмдүк жашоодо түздөн-түз колдонулуучу практикалык билимдер",
+  t_badge:"👩‍🏫 Мугалимдер", t_title:"Тажрыйбалуу жана берилген педагогдор", t_sub:"Ар бир мугалим өз тармагынын адиси жана сиздин ийгилигиңизге чын ниетинен кызыкдар",
+  te1_n:"Нилуфар Юсупова", te1_sp:"Англис тили", te1_b:"IELTS 7.5 балл, эл аралык сертификаттардын ээси. Окуучуларын сүйлөшүүдөн имтиханга чейин даярдайт.",
+  te2_n:"Сардор Тошматов", te2_sp:"IT жана ЖИ", te2_b:"Программист жана IT адиси. Python, AI жана компьютер сабаттуулугун практикалык ыкмада үйрөтөт.",
+  te3_n:"Зулфия Рахимова", te3_sp:"Арап тили", te3_b:"Араб өлкөлөрүндө билим алган. Куран арапчасын жана сүйлөшүү тилин профессионал деңгээлде окутат.",
+  te4_n:"Бобур Мирзаев", te4_sp:"Ментал арифметика", te4_b:"Балдардын психологиясын терең түшүнгөн адис. Абакус ыкмасы боюнча сертификатталган.",
+  yr:"жыл", exp:"тажрыйба",
+  ts_badge:"⭐ Пикирлер", ts_title:"Окуучуларыбыз эмне дейт?",
+  ts1_t:"BEU Innovation'да англис тилин үйрөндүм. 3 айдын ичинде эркин сүйлөй баштадым. Устаздар абдан боорукер жана сабырдуу!",
+  ts1_n:"Азиза Каримова", ts1_r:"Окуучу, 16 жаш",
+  ts2_t:"Уулум ментал арифметика курсунда абдан тез өстү. Азыр ал мектепте математикадан эң жакшы окуучулардын бири!",
+  ts2_n:"Мухаммадали Эшматов", ts2_r:"Ата, уулу 9 жашта",
+  ts3_t:"IT курсунан кийин өз бизнесим үчүн сайт жасай алдым. Сардор устаз практикалык көндүмдөрдү абдан жакшы үйрөтөт!",
+  ts3_n:"Жасур Турсунов", ts3_r:"Кичи бизнес ээси",
+  pr_badge:"🗺️ Кантип баштоо", pr_title:"3 кадам — жана сиз ичкерисизде!", pr_sub:"Катталуудан биринчи сабакка чейин — оңой жана тез",
+  ps1_t:"Катталыңыз", ps1_d:"Телефон же сайт аркылуу байланышыңыз — биз сиз менен тезда aloqaga чыгабыз",
+  ps2_t:"Бекер сабакка келиңиз", ps2_d:"Биринчи сабак такыр бекер — сынап көрүңүз жана өзүңүз чечиңиз",
+  ps3_t:"Топко кошулуңуз", ps3_d:"Өзүңүзгө ылайыктуу топ жана жадыбалда окууну баштаңыз",
+  cta_fire:"🔥 Орундар чектелген!", cta_h:"Бүгүн катталыңыз — эртең кеч болушу мүмкүн", cta_p:"Биринчи бекер сабакка жазылыңыз жана келечегиңизди бүгүн баштаңыз",
+  fq_badge:"❓ FAQ", fq_title:"Көп суралган суроолор",
+  fq1_q:"Биринчи сабак чындыгында бекерби?", fq1_a:"Ооба, такыр бекер. Биринчи сабакта мугалим менен таанышасыз, методиканы көрөсүз жана өзүңүзгө ылайыктуу курсту тандай аласыз. Эч кандай милдеттенме жок.",
+  fq2_q:"Топто канча окуучу болот?", fq2_a:"Ар бир топто 6-10 окуучу болот. Бул ар бир окуучуга жеке көңүл бурууга мүмкүнчүлүк берет.",
+  fq3_q:"Сабактар кайсы убакта өткөрүлөт?", fq3_a:"Эртең мененки, түшкү жана кечки топтор бар. Өз жадыбалыңызга ылайыктуу убакытты тандай аласыз. Жумасына 3 жолу сабак өткөрүлөт.",
+  fq4_q:"Балам үчүн кайсы курс ылайыктуу?", fq4_a:"5-7 жаштагы балдар үчүн мектепке даярдоо жана ментал арифметика идеал. 8+ жаш үчүн тилдер жана IT курстары да бар.",
+  fq5_q:"Төлөм кантип жүзөгө ашырылат?", fq5_a:"Төлөм ай сайын жүзөгө ашырылат. Нак жана банк которуу аркылуу төлөөгө болот. Кеңири маалымат үчүн биз менен байланышыңыз.",
+  br_badge:"📍 Филиалдар", br_title:"Биздин филиалдарыбыз", br_sub:"Эки филиалыбыз тең Өзгөн шаарынын ыңгайлуу жерлеринде жайгашкан",
+  br_branch:"Филиал", br_hours:"Дүй–Ише: 8:00 – 20:00",
+  ct_badge:"✉️ Байланыш", ct_title:"Биз менен байланышыңыз", ct_sub:"Суроолоруңуз барбы? Биз күн сайын жооп берүүгө даярбыз",
+  cf_title:"Катталуу", cf_name_l:"Атыңыз", cf_name_ph:"Атыңызды киргизиңиз", cf_phone_l:"Телефон", cf_course_l:"Курс",
+  ci_phones:"Телефон номерлер", ci_social:"Социалдык тармактар", ci_addr:"Дарек",
+  ft_desc:"Заманбап билим борбору. Өзгөн, Ош облусу, Кыргызстан. Билим — келечекке эң жакшы инвестиция.",
+  ft_links:"Шилтемелер", ft_contacts:"Байланыш", ft_rights:"Бардык укуктар корголгон.",
+  toast:"✅ Ийгиликтүү жөнөтүлдү! Биз жакында сиз менен байланышабыз."
+},
+en: {
+  nav_courses:"Courses", nav_teachers:"Teachers", nav_branches:"Branches", nav_contact:"Contact",
+  btn_signup:"Sign Up", btn_call:"📞 Call Us", btn_more:"Learn More", btn_submit:"Submit →",
+  hero_loc:"Uzgen, Osh — 2 branches",
+  hero_h1a:"Your future", hero_h1b:"starts", hero_h1c:"right here",
+  hero_sub:"Professional teachers, modern courses and practical results.\nLanguages, IT and skills — all in Uzgen.",
+  hero_free:"🎁 First lesson absolutely free!",
+  stat_students:"Students", stat_teachers:"Teachers", stat_courses:"Course types", stat_branches:"Branches",
+  hc1_t:"English · Russian · Arabic", hc1_s:"Professional languages",
+  hc2_t:"IT & Artificial Intelligence", hc2_s:"Technologies of the future",
+  hc3_t:"Mental Arithmetic", hc3_s:"Fast calculation and memory",
+  hc4_t:"First lesson — free", hc4_s:"No commitment required",
+  tr_students:"Successful students", tr_teachers:"Experienced teachers", tr_branches:"Convenient branches", tr_months:"Results in months",
+  ab_badge:"operating since",
+  ab_title:"Modern Education — Real Results",
+  ab_desc:"We don't just teach — we give skills for the future. Every student receives individual attention and practical knowledge.",
+  ap1_t:"Result-Oriented", ap1_s:"Every course is built around clear goals and outcomes",
+  ap2_t:"Practical Learning", ap2_s:"Not theory — skills that work in real life",
+  ap3_t:"Small Effective Groups", ap3_s:"6-10 students — individual attention to each one",
+  c_badge:"📚 Our Courses", c_title:"The Best Courses For You", c_sub:"Professional teachers, modern methods, guaranteed results",
+  cat_lang:"Language Course", cat_it:"IT / AI", cat_mental:"Mental", cat_prep:"Preparation", cat_extra:"Support",
+  dur_3:"3 months", dur_flex:"Flexible", sched:"3 times per week",
+  c1_n:"English Language", c1_d:"From conversational to business English — professional course for all levels",
+  c2_n:"Russian Language", c2_d:"Learn Russian from grammar to conversation — an essential skill for work and life",
+  c3_n:"Arabic Language", c3_d:"Quranic and conversational Arabic — learn with qualified instructors",
+  c4_n:"IT & Artificial Intelligence", c4_d:"Computer literacy, programming basics and working with AI tools",
+  c5_n:"Mental Arithmetic", c5_d:"Fast mental calculation, memory and attention development — ideal for children",
+  c6_n:"School Preparation", c6_d:"Comprehensive preparation of children aged 5-7 — reading, writing, counting",
+  c7_n:"Extra Lessons", c7_d:"Help with school subjects, homework and extra practice in weak areas",
+  r_badge:"🏆 Results", r_title:"What Will Our Students Achieve?", r_sub:"After each course, students gain skills and knowledge they can use in real life",
+  r1_t:"Computer Skills", r1_d:"Independently using office software, the internet and modern technologies",
+  r2_t:"Language Proficiency", r2_d:"Freely communicating and expressing ideas in the language learned",
+  r3_t:"Independent Learning", r3_d:"The ability to acquire new knowledge and self-manage — a lifelong asset",
+  r4_t:"Real-World Application", r4_d:"Practical knowledge applied directly in work, business and everyday life",
+  t_badge:"👩‍🏫 Teachers", t_title:"Experienced & Dedicated Educators", t_sub:"Every teacher is an expert in their field and genuinely invested in your success",
+  te1_n:"Nilufar Yusupova", te1_sp:"English Language", te1_b:"IELTS 7.5, international certifications. Prepares students from conversational to exam level.",
+  te2_n:"Sardor Toshmatov", te2_sp:"IT & AI", te2_b:"Programmer and IT specialist. Teaches Python, AI and computer literacy using practical methods.",
+  te3_n:"Zulfiya Rahimova", te3_sp:"Arabic Language", te3_b:"Educated in Arab countries. Professionally teaches Quranic and conversational Arabic.",
+  te4_n:"Bobur Mirzayev", te4_sp:"Mental Arithmetic", te4_b:"Specialist with deep understanding of child psychology. Certified in the abacus method.",
+  yr:"years", exp:"experience",
+  ts_badge:"⭐ Reviews", ts_title:"What Do Our Students Say?",
+  ts1_t:"I learned English at BEU Innovation. Within 3 months I started speaking fluently. The teachers are so kind and patient!",
+  ts1_n:"Aziza Karimova", ts1_r:"Student, 16 years old",
+  ts2_t:"My son developed so quickly in the mental arithmetic course. He's now one of the best in math at school!",
+  ts2_n:"Muhammadali Eshmatov", ts2_r:"Father, son is 9 years old",
+  ts3_t:"After the IT course I was able to build a website for my own business. Sardor is excellent at teaching practical skills!",
+  ts3_n:"Jasur Tursunov", ts3_r:"Small business owner",
+  pr_badge:"🗺️ How To Start", pr_title:"3 steps — and you're in!", pr_sub:"From registration to your first lesson — simple and fast",
+  ps1_t:"Sign Up", ps1_d:"Call us or leave a request — we'll get in touch with you very quickly",
+  ps2_t:"Attend Free Lesson", ps2_d:"The first lesson is completely free — try it out and decide for yourself",
+  ps3_t:"Join a Group", ps3_d:"Start studying in a group and schedule that suits you",
+  cta_fire:"🔥 Limited seats available!", cta_h:"Sign up today — tomorrow might be too late", cta_p:"Register for your first free lesson and start your future today",
+  fq_badge:"❓ FAQ", fq_title:"Frequently Asked Questions",
+  fq1_q:"Is the first lesson really free?", fq1_a:"Yes, absolutely free. In the first lesson you'll meet the teacher, see the teaching style and choose the right course. No commitment required.",
+  fq2_q:"How many students are in a group?", fq2_a:"Each group has 6-10 students. This allows individual attention to be given to every learner.",
+  fq3_q:"What time are classes held?", fq3_a:"Morning, afternoon and evening groups are available. You can choose the time that fits your schedule. Classes are held 3 times per week.",
+  fq4_q:"Which course is right for my child?", fq4_a:"School preparation and mental arithmetic are ideal for children aged 5-7. Language and IT courses are also available for ages 8+.",
+  fq5_q:"How does payment work?", fq5_a:"Payment is made on a monthly basis. Cash and bank transfer are both accepted. Contact us for more details.",
+  br_badge:"📍 Branches", br_title:"Our Branches", br_sub:"Both of our branches are located in convenient areas of Uzgen city",
+  br_branch:"Branch", br_hours:"Mon–Sat: 8:00 AM – 8:00 PM",
+  ct_badge:"✉️ Contact", ct_title:"Get In Touch", ct_sub:"Have questions? We're ready to answer every single day",
+  cf_title:"Sign Up For a Course", cf_name_l:"Your Name", cf_name_ph:"Enter your name", cf_phone_l:"Phone", cf_course_l:"Course",
+  ci_phones:"Phone Numbers", ci_social:"Social Media", ci_addr:"Address",
+  ft_desc:"Modern educational center. Uzgen, Osh region, Kyrgyzstan. Knowledge is the best investment in the future.",
+  ft_links:"Quick Links", ft_contacts:"Contact", ft_rights:"All rights reserved.",
+  toast:"✅ Successfully submitted! We'll get in touch with you shortly."
+}
+};
+
+/* ── Language Engine ── */
+let lang = 'uz';
+function setLang(l) {
+  lang = l;
+  const t = T[l];
+
+  // Text nodes
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if (t[k] !== undefined) el.textContent = t[k];
+  });
+
+  // Placeholders
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const k = el.dataset.i18nPh;
+    if (t[k] !== undefined) el.placeholder = t[k];
+  });
+
+  // Select options
+  document.querySelectorAll('option[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if (t[k] !== undefined) el.textContent = t[k];
+  });
+
+  // Active button
+  document.querySelectorAll('[data-lang]').forEach(b => {
+    b.classList.toggle('on', b.dataset.lang === l);
+  });
+
+  document.documentElement.lang = l;
+}
+
+/* ── Header scroll ── */
+const hdr = document.getElementById('hdr');
+window.addEventListener('scroll', () => {
+  hdr.classList.toggle('stuck', window.scrollY > 10);
+}, { passive: true });
+
+/* ── Mobile nav ── */
+function toggleMob() {
+  const mob = document.getElementById('mobNav');
+  const ham = document.getElementById('ham');
+  const open = mob.classList.toggle('open');
+  ham.classList.toggle('open', open);
+}
+
+/* ── FAQ ── */
+function toggleFaq(el) {
+  const item = el.closest('.faq-item');
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+/* ── Form submit ── */
+function submitForm() {
+  const toast = document.getElementById('toast');
+  toast.textContent = T[lang].toast;
+  toast.style.display = 'block';
+  setTimeout(() => { toast.style.display = 'none'; }, 4000);
+}
+
+/* ── Scroll reveal ── */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ── Init ── */
+setLang('uz');
+</script>
+</body>
+</html>
